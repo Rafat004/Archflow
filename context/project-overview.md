@@ -1,0 +1,87 @@
+# Archflow
+
+## Overview
+
+> Archflow is a real-time collaborative system design workspace. Users describe a system in plain English, an AI agent maps that system onto a shared canvas, collaborators refine the architecture, and the app generates a technical specification from the resulting graph.
+
+## Goals
+
+1. Let authenticated users create and manage architecture projects.
+2. Provide a collaborative real-time canvas for system design.
+3. Let users import prebuilt starter system designs into the canvas.
+4. Let AI generate an initial architecture from a natural language prompt.
+5. Let collaborators refine the generated architecture.
+6. Convert the final graph into a persistent Markdown technical spec.
+
+## Core User Flow
+
+1. User signs in.
+2. User creates or selects a project.
+3. User opens the project workspace.
+4. User imports a starter design or describes a system in plain English to generate an initial architecture.
+5. Collaborators refine the architecture together on the shared canvas.
+6. User generates a Markdown technical specification from the canvas graph and can view or download it.
+
+## Features
+
+### Authentication and Projects
+
+- User sign-in and route protection.
+- Project creation, ownership, and collaborator access.
+- Project list and workspace navigation.
+
+### Collaborative Canvas
+
+- Shared real-time canvas using Liveblocks and React Flow.
+- Live cursors, presence indicators, and node and edge editing.
+- Canvas snapshots persisted to the filesystem.
+
+### Starter System Designs
+
+- A curated library of prebuilt system design templates.
+- Users can import a starter template into the canvas at any point during editing.
+- Templates are static canvas snapshots loaded directly into the active room.
+- Templates cover common patterns including monoliths, microservices, event-driven systems, and serverless architectures.
+
+### AI Architecture Generation
+
+- AI generates a system design from a user-supplied prompt.
+- Output is structured as canvas nodes and edges written into the shared room.
+- Generation runs as a durable background task.
+
+### Spec Generation
+
+- The current canvas graph is converted into a Markdown technical specification.
+- Specs are persisted as files and linked to the project in the database.
+- Users can view and download generated specs.
+
+## Scope
+
+### In Scope
+
+- Authentication and route protection
+- Project creation and ownership
+- Collaborator access by project
+- Starter system design template library and import
+- Real-time shared canvas with nodes, edges, and presence
+- AI-powered architecture generation from prompts
+- AI-powered Markdown spec generation from the canvas graph
+- Persistent storage for project metadata and generated artifacts
+- Spec download
+
+### Out of Scope
+
+- Billing and subscription systems
+- Enterprise permission tiers beyond owner and collaborator
+- Versioned spec history and review workflows
+- Production object storage migration
+- Mobile-native applications
+
+## Success Criteria
+
+1. A signed-in user can create and open a project.
+2. Multiple users can collaborate in the same canvas simultaneously.
+3. A user can import a prebuilt starter design into the canvas.
+4. AI can generate an architecture into the shared room from a prompt.
+5. The graph can be converted into a persisted Markdown spec.
+6. Project metadata and generated artifacts are stored in the correct layers.

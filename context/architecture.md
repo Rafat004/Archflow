@@ -1,0 +1,51 @@
+# Architecture Context
+
+## Stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Framework | Next.js 16 + TypeScript | Full-stack application with server and client boundaries |
+| UI | Tailwind CSS + shadcn/ui | Component composition and styling |
+| Auth | Clerk | User identity and route protection |
+| Database | Prisma + PostgreSQL | Relational metadata for projects, collaborators, specs, and task runs |
+| Canvas | Liveblocks + React Flow | Real-time canvas collaboration, presence, and cursors |
+| Background tasks | Trigger.dev | Durable AI generation workflows |
+| Artifact storage | Vercel Blob | Canvas snapshots and generated Markdown specs |
+
+## System Boundaries
+
+- `app/api/` handles authenticated requests, input validation, ownership checks, task triggering, and persistence.
+- `trigger/` contains long-running background jobs for AI design and spec generation.
+- `lib/` contains shared infrastructure, including the Prisma client, access control helpers, and utilities.
+- `components/` contains UI composition for canvas surfaces, sidebars, dialogs, and interactive elements.
+- `prisma/` contains the database schema and generated client output.
+- `data/` is the legacy local directory. Store new artifacts in Vercel Blob.
+
+## Storage Model
+
+- PostgreSQL stores project and spec records, ownership, collaborator relationships, and task run records.
+- Vercel Blob stores and serves canvas snapshots at `canvas/{projectId}.json` and generated Markdown specs at `specs/{projectId}/{specId}.md`.
+- The database stores blob URLs in `canvasJsonPath` for canvas snapshots and `filePath` for generated specs. Spec records link back to their project.
+
+## Auth and Collaboration Model
+
+- Every project has one owner, identified by a Clerk user ID.
+- Projects can include additional collaborators.
+- Only authenticated users can access protected routes.
+- Only the project owner or a collaborator can mutate project resources.
+- Verify project membership before issuing a Liveblocks room token.
+
+## Starter System Designs
+
+- Store prebuilt templates in the codebase as static canvas snapshots.
+- Load templates into the active Liveblocks room when a user imports one.
+- Support imports at canvas creation and at any time from within the editor.
+- Use the same node and edge schema for templates and user-created canvases.
+
+## Invariants
+
+1. Run long-lived AI work in background tasks. Request handlers trigger those tasks.
+2. Store metadata in the database and large generated artifacts in blob storage.
+3. Enforce authentication and project ownership or collaborator permissions at every mutation boundary.
+4. Use client components only where browser interactivity or real-time state requires them.
+5. Keep the canvas schema consistent across user-created content and imported templates.
