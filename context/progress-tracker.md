@@ -4,11 +4,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Editor home integration complete.
+- Base canvas complete.
 
 ## Current Goal
 
-- Load owned and shared projects on the server and connect editor actions to the project APIs.
+- Render the workspace canvas and synchronize its nodes and edges through Liveblocks.
 
 ## Completed
 
@@ -35,9 +35,17 @@ Update this file after every meaningful implementation change.
 - Verified typed queries and transactions, Prisma generation, lint, and the production build.
 - Added project list, create, rename, and delete routes. Verified owner scoping and mutation permissions against PostgreSQL in a rolled-back test transaction.
 - Verified that all four production routes return JSON `401` without a Clerk session. Lint, TypeScript, and the production build passed.
-- Replaced mock project state with server-loaded owned and shared lists. Workspace links open a membership-checked editor shell at `/editor/[projectId]`.
+- Replaced mock project state with server-loaded owned and shared lists and linked projects to their workspace routes.
 - Connected create, rename, and delete through `hooks/use-project-actions.ts`. The room preview matches the stored project ID and stays stable across renames.
 - Verified navigation, refresh, and active workspace deletion in Chrome. Passed lint, TypeScript, and the production build.
+- Built the server-rendered `/editor/[roomId]` workspace. Shared project access logic handles owners and verified collaborator emails. Missing and inaccessible projects render the same `AccessDenied` view.
+- Added the project name to the workspace navbar, a disabled Share action, a toggleable AI sidebar placeholder, and a canvas placeholder that fills the available space. The Projects sidebar highlights the active room.
+- Enabled the workspace Share dialog. Owners can grant or revoke access by email and copy the project link. Collaborators can view the list.
+- Added authenticated collaborator routes and verified membership checks, owner-only mutations, and Clerk profile enrichment with an email-only fallback.
+- Typed Liveblocks cursor presence, thinking state, and user metadata. Added a cached Node client and deterministic cursor colors.
+- Added `POST /api/liveblocks-auth` to check Clerk authentication and project membership before creating or reusing a private room and issuing a token scoped to that project ID.
+- Replaced the workspace placeholder with a Liveblocks-backed React Flow canvas. Added the room loading state, connection fallback, minimap, dot grid, and shared node and edge types.
+- Verified that hosted Liveblocks updates reach the canvas and that dragging nodes, drawing edges between like handles, and deleting connected nodes sync back to the room.
 
 ## In Progress
 
@@ -49,7 +57,7 @@ Update this file after every meaningful implementation change.
 
 ## Open Questions
 
-- None for editor home integration.
+- None for the base canvas.
 
 ## Architecture Decisions
 
@@ -65,4 +73,9 @@ Update this file after every meaningful implementation change.
 - The [project dialog checklist](feature-specs/04-project-dialog.md#check-when-done) is complete. Feature 07 replaced the initial mock data.
 - The [Prisma checklist](feature-specs/05-prisma.md#check-when-done) is complete. Accelerate client initialization was tested locally. Live queries used the configured direct PostgreSQL connection.
 - The [project API checks](feature-specs/06-project-apis.md#check-when-done) are complete. Listing returns owned projects. Invalid names return `400`, non-owner mutations return `403`, and missing projects return `404`. Signed-in identities were simulated for the PostgreSQL tests.
-- The [editor home checks](feature-specs/07-wire-editor-home.md#check-when-done) are complete. Chrome used simulated API and router responses. Separate PostgreSQL tests verified project changes and verified-email access with simulated Clerk identities. The transaction was rolled back. The workspace displays the project name pending canvas implementation.
+- The [editor home checks](feature-specs/07-wire-editor-home.md#check-when-done) are complete. Chrome used simulated API and router responses. Separate PostgreSQL tests verified project changes and verified-email access with simulated Clerk identities. The transaction was rolled back.
+- The [workspace shell checklist](feature-specs/08-editor-workspace-shell.md#check-when-done) is complete. The production server redirected signed-out workspace requests to `/sign-in`. A rolled-back PostgreSQL test covered owner, collaborator, unverified email, missing project, and deleted project cases with simulated Clerk identities. Chrome verified the workspace layout and sidebar controls on desktop and mobile in an isolated harness. Lint, TypeScript, and the production build passed.
+- The development server emitted a duplicate dynamic route warning during the rename to `[roomId]`. Removed the empty old folder and restarted Next.js. The regenerated routes contain only `/editor/[roomId]` for the workspace, and a signed-out request redirects to sign-in.
+- The [share dialog checklist](feature-specs/09-share-dialog.md#check-when-done) is complete. Chrome used simulated API and clipboard responses. PostgreSQL tests used simulated Clerk sessions and a rolled-back transaction. A live Clerk development lookup verified profile retrieval. The production API returned JSON `401` to signed-out requests. Lint, TypeScript, and the production build passed.
+- The [Liveblocks setup](feature-specs/10-liveblocks-setup.md) passed lint, TypeScript, and the production build. The production route returned `401` when signed out. A local Liveblocks server and rolled-back PostgreSQL transaction verified token issuance, room reuse, metadata, and access revocation with simulated Clerk sessions. The local Windows server returned an error on its first room request after creating the room record. A retry succeeded and reused that record.
+- The [base canvas checklist](feature-specs/11-base-canvas.md#check-when-done) is complete. Chrome verified the loading state, connection error fallback, blank canvas, and two-way graph sync through a temporary hosted Liveblocks room. The browser harness simulated workspace authentication. The test room was cleaned up. Lint, TypeScript, and the production build passed.

@@ -1,6 +1,6 @@
 import { UserButton } from "@clerk/nextjs";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -9,6 +9,8 @@ interface EditorNavbarProps {
   isSidebarOpen: boolean;
   onSidebarToggle: () => void;
   sidebarToggleRef: Ref<HTMLButtonElement>;
+  projectName?: string;
+  actions?: ReactNode;
 }
 
 export function EditorNavbar({
@@ -16,11 +18,13 @@ export function EditorNavbar({
   isSidebarOpen,
   onSidebarToggle,
   sidebarToggleRef,
+  projectName,
+  actions,
 }: EditorNavbarProps) {
   const SidebarIcon = isSidebarOpen ? PanelLeftClose : PanelLeftOpen;
 
   return (
-    <header className="grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-surface-border bg-surface px-4">
+    <header className="grid h-14 shrink-0 grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 border-b border-surface-border bg-surface px-3 sm:px-4">
       <div className="flex items-center">
         <Button
           ref={sidebarToggleRef}
@@ -35,8 +39,15 @@ export function EditorNavbar({
           <SidebarIcon aria-hidden="true" />
         </Button>
       </div>
-      <div className="text-sm font-semibold text-copy-primary">Archflow</div>
-      <div className="flex justify-end">
+      {projectName ? (
+        <h1 className="truncate text-sm font-semibold text-copy-primary" title={projectName}>
+          {projectName}
+        </h1>
+      ) : (
+        <div className="text-sm font-semibold text-copy-primary">Archflow</div>
+      )}
+      <div className="flex items-center justify-end gap-2">
+        {actions}
         <UserButton />
       </div>
     </header>

@@ -74,7 +74,10 @@ export function ProjectSidebar({
         </Button>
       </div>
 
-      <Tabs defaultValue="mine" className="min-h-0 flex-1 px-4">
+      <Tabs
+        defaultValue={sharedProjects.some((project) => project.id === activeProjectId) ? "shared" : "mine"}
+        className="min-h-0 flex-1 px-4"
+      >
         <TabsList aria-label="Project lists" className="w-full shrink-0">
           <TabsTrigger value="mine">My Projects</TabsTrigger>
           <TabsTrigger value="shared">Shared</TabsTrigger>

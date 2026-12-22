@@ -11,8 +11,12 @@ export default clerkMiddleware(
 
     if (isPublicAuthRoute) return;
 
-    // Project handlers check the Clerk session and return their own JSON 401.
-    if (pathname === "/api/projects" || /^\/api\/projects\/[^/]+$/.test(pathname)) return;
+    // These handlers check the Clerk session and return their own JSON 401.
+    if (
+      pathname === "/api/liveblocks-auth" ||
+      pathname === "/api/projects" ||
+      /^\/api\/projects\/[^/]+(?:\/collaborators)?$/.test(pathname)
+    ) return;
 
     // The home route is a redirect, so it doesn't need a return URL.
     await auth.protect({

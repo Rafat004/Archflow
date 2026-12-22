@@ -31,12 +31,15 @@
 
 - Every project has one owner, identified by a Clerk user ID.
 - The editor matches collaborator records against verified Clerk email addresses, ignoring case.
-- Workspaces use `/editor/[projectId]`. The project ID doubles as the stable Liveblocks room ID. Editor creation uses a name slug and random suffix. Requests without a suffix retain Prisma's default ID.
+- Workspaces use `/editor/[roomId]`. The room ID is the project ID. Editor creation uses a name slug and random suffix. Requests without a suffix retain Prisma's default ID.
+- The server checks project membership before rendering the workspace. Missing and inaccessible projects show the same access-denied screen.
 - Projects can include additional collaborators.
 - Only authenticated users can access protected routes.
 - Only the project owner or a collaborator can mutate project resources.
-- Renaming or deleting a project requires project ownership.
-- Verify project membership before issuing a Liveblocks room token.
+- Renaming or deleting a project and managing its collaborator list require project ownership. Owners and collaborators can view the list.
+- Sharing grants access by verified email. Collaborator profiles are read from Clerk when available. Project links still require membership.
+- Verify project membership before issuing a Liveblocks access token scoped to one room. Rooms are private and created on demand. The server reads its Liveblocks credentials from `LIVEBLOCKS_SECRET_KEY`.
+- The canvas connects to the authorized project room from the client. React Flow reads and writes the shared graph through Liveblocks Storage.
 
 ## Starter System Designs
 
