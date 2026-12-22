@@ -4,11 +4,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Editor shell complete.
+- Editor home integration complete.
 
 ## Current Goal
 
-- Build the reusable editor navbar, project sidebar, and dialog pattern.
+- Load owned and shared projects on the server and connect editor actions to the project APIs.
 
 ## Completed
 
@@ -23,6 +23,21 @@ Update this file after every meaningful implementation change.
 - Added reusable editor dialog content for a title, description, and footer actions.
 - Passed TypeScript, lint, and the production build for the editor shell.
 - Verified in Chrome that the sidebar slides over the workspace, both tabs display their empty states, and the toggle, close button, and Escape key close the sidebar.
+- Wired Clerk into the root layout and editor navbar, added the sign-in and sign-up pages, and moved the editor to `/editor`.
+- Added default route protection in `proxy.ts` and a server-side session check in the editor. The home route redirects to the editor or sign-in based on session state.
+- Verified signed-out redirects and both Clerk forms, including the responsive layout and shared dark-theme colors.
+- Passed lint, TypeScript, and the production build for authentication.
+- Added the editor home, mock project dialogs, owned project actions, and a mobile sidebar backdrop.
+- Passed lint, TypeScript, and the production build for the project dialogs.
+- Verified both create buttons, live slug preview, rename autofocus and Enter submission, destructive delete, shared-project action visibility, and mobile backdrop dismissal in Chrome.
+- Added the Prisma project and collaborator models and applied the first migration to the configured PostgreSQL database. The deployed schema matches the Prisma models.
+- Added the Prisma singleton with direct PostgreSQL and Accelerate URL support. Verified read-only queries through the PostgreSQL adapter and confirmed that development reloads reuse the client.
+- Verified typed queries and transactions, Prisma generation, lint, and the production build.
+- Added project list, create, rename, and delete routes. Verified owner scoping and mutation permissions against PostgreSQL in a rolled-back test transaction.
+- Verified that all four production routes return JSON `401` without a Clerk session. Lint, TypeScript, and the production build passed.
+- Replaced mock project state with server-loaded owned and shared lists. Workspace links open a membership-checked editor shell at `/editor/[projectId]`.
+- Connected create, rename, and delete through `hooks/use-project-actions.ts`. The room preview matches the stored project ID and stays stable across renames.
+- Verified navigation, refresh, and active workspace deletion in Chrome. Passed lint, TypeScript, and the production build.
 
 ## In Progress
 
@@ -34,13 +49,20 @@ Update this file after every meaningful implementation change.
 
 ## Open Questions
 
-- None for the editor shell.
+- None for editor home integration.
 
 ## Architecture Decisions
 
 - Archflow's palette lives in `app/globals.css`. The generated primitives use it through shadcn/ui semantic tokens.
+- Clerk uses the existing local credentials and defaults to `/sign-in` and `/sign-up` when its standard route variables are unset.
+- Project collaborators use the project ID and email as their composite primary key.
 
 ## Session Notes
 
 - The [design-system checklist](feature-specs/01-design-system.md#check-when-done) is complete.
-- The [editor shell checks](feature-specs/02-editor.md#check-when-done) are complete. The New Project button is disabled until project creation is implemented.
+- The [editor shell checks](feature-specs/02-editor.md#check-when-done) are complete.
+- The [auth feature](feature-specs/03-auth.md) was verified in a signed-out browser. The signed-in account flow has yet to be exercised with a real account.
+- The [project dialog checklist](feature-specs/04-project-dialog.md#check-when-done) is complete. Feature 07 replaced the initial mock data.
+- The [Prisma checklist](feature-specs/05-prisma.md#check-when-done) is complete. Accelerate client initialization was tested locally. Live queries used the configured direct PostgreSQL connection.
+- The [project API checks](feature-specs/06-project-apis.md#check-when-done) are complete. Listing returns owned projects. Invalid names return `400`, non-owner mutations return `403`, and missing projects return `404`. Signed-in identities were simulated for the PostgreSQL tests.
+- The [editor home checks](feature-specs/07-wire-editor-home.md#check-when-done) are complete. Chrome used simulated API and router responses. Separate PostgreSQL tests verified project changes and verified-email access with simulated Clerk identities. The transaction was rolled back. The workspace displays the project name pending canvas implementation.

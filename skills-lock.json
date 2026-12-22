@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "clerk-nextjs-patterns": {
+      "commit": "2daa3320d35ce7093159b0abbd7bef37fd2da871",
+      "computedHash": "838c8b8f8b127bfe967d2429381f7d4bf77f37506e17b9bd2499bce4805a4a63",
+      "skillPath": "skills/clerk-nextjs-patterns/SKILL.md",
+      "source": "clerk/skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+      "computedHash": "086d3f24dca49df6242c5f2d432acebbea2bb20e0a3078df6f03edd02347698d",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "prisma-cli": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "410b5b91579a3a5c7588089c2ab6b0d92b85afe925cf0f3dff21ff527d815adf",
+      "skillPath": "prisma-cli/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-client-api": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "74f1588304b61af83b53ab51f6cf3b53b1661fdbdc5f38e7e2c6d0fc354c6e61",
+      "skillPath": "prisma-client-api/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-compute": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "af72c118cea0abbfe95fc8f8a171d10d2a84b0af2a41af17ccfa0f6bc7134745",
+      "skillPath": "prisma-compute/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-database-setup": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "79848d903a92d69c3ee173fe26e565381b7b8a2ca66f82da156093e981087ce5",
+      "skillPath": "prisma-database-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-driver-adapter-implementation": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "6786760df68cf983505e8ea085c2ffa5253a0aa70c7b9ed72031d5f106d7d44f",
+      "skillPath": "prisma-driver-adapter-implementation/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-mongodb-upgrade": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "492c3077f379defd01b29bfb3d384b189c3e56d4ff9cdb252e926f1b09d25b32",
+      "skillPath": "prisma-mongodb-upgrade/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-orm-setup": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "9bdebd1700fb4b80d59d2fb4d5d64f3e8e4e12a96b218fa098a1c246f5b0d62b",
+      "skillPath": "prisma-orm-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "bc15ea262db09a5372b2308d08d553d1437398b8eaf282d6c811db9b22524d85",
+      "skillPath": "prisma-postgres/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres-setup": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "e4c8013f9b406c4f952ed345cba518efdaa6a2a37e98ddcbf1e1f21ae0beff1f",
+      "skillPath": "prisma-postgres-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres-upgrade": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "bfe9cb9f1eb53df56d5c7ad758ad080054979de865cb26adc3a6564c9d2a1d2f",
+      "skillPath": "prisma-postgres-upgrade/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-upgrade-v7": {
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "computedHash": "b712a82a7d3292c7666a4cbc595d8a24bc8fa7e2073e9bfd56cdbec184faaa47",
+      "skillPath": "prisma-upgrade-v7/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

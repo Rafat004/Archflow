@@ -30,9 +30,12 @@
 ## Auth and Collaboration Model
 
 - Every project has one owner, identified by a Clerk user ID.
+- The editor matches collaborator records against verified Clerk email addresses, ignoring case.
+- Workspaces use `/editor/[projectId]`. The project ID doubles as the stable Liveblocks room ID. Editor creation uses a name slug and random suffix. Requests without a suffix retain Prisma's default ID.
 - Projects can include additional collaborators.
 - Only authenticated users can access protected routes.
 - Only the project owner or a collaborator can mutate project resources.
+- Renaming or deleting a project requires project ownership.
 - Verify project membership before issuing a Liveblocks room token.
 
 ## Starter System Designs

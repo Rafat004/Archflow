@@ -1,19 +1,40 @@
-import { Plus, X } from "lucide-react";
+import { Pencil, Plus, Trash2, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
+import type { ProjectLists, ProjectSummary } from "@/lib/projects";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
-interface ProjectSidebarProps {
+interface ProjectSidebarProps extends ProjectLists {
   id: string;
   isOpen: boolean;
   onClose: () => void;
+  activeProjectId?: string;
+  onCreate: (trigger: HTMLButtonElement) => void;
+  onProjectAction: (type: "rename" | "delete", project: ProjectSummary, trigger: HTMLButtonElement) => void;
 }
 
-export function ProjectSidebar({ id, isOpen, onClose }: ProjectSidebarProps) {
+export function ProjectSidebar({
+  id, isOpen, onClose, ownedProjects, sharedProjects, activeProjectId, onCreate, onProjectAction,
+}: ProjectSidebarProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const titleId = `${id}-title`;
+
+  function projectLink(project: ProjectSummary) {
+    return (
+      <Link
+        href={`/editor/${encodeURIComponent(project.id)}`}
+        prefetch={false}
+        aria-current={activeProjectId === project.id ? "page" : undefined}
+        className="block min-w-0 flex-1 break-words text-copy-primary hover:text-brand aria-[current=page]:text-brand"
+        onClick={onClose}
+      >
+        {project.name}
+      </Link>
+    );
+  }
 
   useEffect(() => {
     if (isOpen) {
@@ -33,7 +54,7 @@ export function ProjectSidebar({ id, isOpen, onClose }: ProjectSidebarProps) {
         }
       }}
       className={cn(
-        "absolute inset-y-0 left-0 z-10 flex w-80 max-w-full flex-col rounded-r-2xl border-r border-surface-border bg-surface transition-transform duration-200 ease-out motion-reduce:transition-none",
+        "absolute inset-y-0 left-0 z-10 flex w-80 max-w-[calc(100%-2.5rem)] flex-col rounded-r-2xl border-r border-surface-border bg-surface transition-transform duration-200 ease-out motion-reduce:transition-none",
         !isOpen && "-translate-x-full",
       )}
     >
@@ -58,16 +79,56 @@ export function ProjectSidebar({ id, isOpen, onClose }: ProjectSidebarProps) {
           <TabsTrigger value="mine">My Projects</TabsTrigger>
           <TabsTrigger value="shared">Shared</TabsTrigger>
         </TabsList>
-        <TabsContent value="mine" className="overflow-y-auto py-6 text-center text-copy-muted">
-          <p>No projects yet.</p>
+        <TabsContent value="mine" className="min-h-0 overflow-y-auto py-3">
+          {ownedProjects.length === 0 ? (
+            <p className="py-3 text-center text-copy-muted">No projects yet.</p>
+          ) : (
+            <ul className="space-y-1">
+              {ownedProjects.map((project) => (
+                <li key={project.id} className="flex items-center gap-2 rounded-xl px-2 py-1">
+                  {projectLink(project)}
+                  <div className="flex shrink-0">
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="ghost"
+                      aria-label={`Rename ${project.name}`}
+                      onClick={(event) => onProjectAction("rename", project, event.currentTarget)}
+                    >
+                      <Pencil aria-hidden="true" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="ghost"
+                      aria-label={`Delete ${project.name}`}
+                      onClick={(event) => onProjectAction("delete", project, event.currentTarget)}
+                    >
+                      <Trash2 aria-hidden="true" />
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </TabsContent>
-        <TabsContent value="shared" className="overflow-y-auto py-6 text-center text-copy-muted">
-          <p>No shared projects yet.</p>
+        <TabsContent value="shared" className="min-h-0 overflow-y-auto py-3">
+          {sharedProjects.length === 0 ? (
+            <p className="py-3 text-center text-copy-muted">No shared projects yet.</p>
+          ) : (
+            <ul className="space-y-1">
+              {sharedProjects.map((project) => (
+                <li key={project.id} className="break-words rounded-xl px-2 py-2 text-copy-primary">
+                  {projectLink(project)}
+                </li>
+              ))}
+            </ul>
+          )}
         </TabsContent>
       </Tabs>
 
       <div className="shrink-0 border-t border-surface-border p-4">
-        <Button type="button" className="w-full" disabled>
+        <Button type="button" className="w-full" onClick={(event) => onCreate(event.currentTarget)}>
           <Plus aria-hidden="true" data-icon="inline-start" />
           New Project
         </Button>

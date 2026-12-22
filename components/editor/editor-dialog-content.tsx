@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import {
   DialogContent,
@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-interface EditorDialogContentProps {
+interface EditorDialogContentProps extends Pick<ComponentProps<typeof DialogContent>, "onOpenAutoFocus" | "onCloseAutoFocus"> {
   title: string;
   description: string;
   children?: ReactNode;
@@ -20,9 +20,15 @@ export function EditorDialogContent({
   description,
   children,
   footerActions,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
 }: EditorDialogContentProps) {
   return (
-    <DialogContent className="overflow-hidden rounded-3xl bg-elevated text-copy-primary">
+    <DialogContent
+      className="overflow-hidden rounded-3xl bg-elevated text-copy-primary"
+      onOpenAutoFocus={onOpenAutoFocus}
+      onCloseAutoFocus={onCloseAutoFocus}
+    >
       <DialogHeader className="pr-6">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
