@@ -24,9 +24,11 @@
 ## Storage Model
 
 - PostgreSQL stores project and spec records, ownership, collaborator relationships, and task run records.
+- Use `sslmode=verify-full` in `DATABASE_URL` for direct connections to hosted PostgreSQL so the client verifies the server certificate and hostname.
 - Vercel Blob stores and serves canvas snapshots at `canvas/{projectId}.json` and generated Markdown specs at `specs/{projectId}/{specId}.md`.
 - The database stores blob URLs in `canvasJsonPath` for canvas snapshots and `filePath` for generated specs. Spec records link back to their project.
 - Save canvas JSON through the membership-checked API when a user clicks Save. For local development, point `BLOB_READ_WRITE_TOKEN` at a private Blob store. Restore a saved canvas only when the active Liveblocks graph is empty.
+- A `TaskRun` links each design run ID to its requesting user and project. Only that user can request a read token for the run, and they must still have project access.
 
 ## Auth and Collaboration Model
 
@@ -49,6 +51,14 @@
 - Import each diagram as a single undoable change. Use fresh node and edge IDs and place the diagram beside existing content.
 - Support imports at canvas creation and at any time from within the editor.
 - Use the same node and edge schema for templates and user-created canvases.
+
+## AI Design Generation
+
+- The design API checks project membership and queues the Trigger.dev task. The project ID is also the Liveblocks room ID.
+- The task uses Gemini to plan canvas edits and applies the validated plan through Liveblocks React Flow. New nodes use preset sizes and appear in a spaced grid beside existing nodes.
+- The sidebar and canvas share a single Liveblocks room connection. Liveblocks persists chat in `ai-chat` and progress in `ai-status-feed`. The canvas also displays legacy progress from Storage. The agent uses the same ephemeral cursor and thinking fields as the other canvas participants.
+- The sidebar sends user messages through the authenticated chat API and subscribes to its Trigger.dev run with a run-scoped public token. Completion messages have a stable ID per run so the worker and sidebar can both publish the result safely.
+- For local development, configure `TRIGGER_SECRET_KEY`, `GEMINI_API_KEY`, and `LIVEBLOCKS_SECRET_KEY` in `.env.local`. Authenticate the Trigger.dev CLI and use `npm run dev:trigger` to start the worker. The hosted worker requires the Gemini and Liveblocks keys in its Trigger.dev environment.
 
 ## Invariants
 

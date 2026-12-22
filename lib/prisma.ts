@@ -20,10 +20,14 @@ function createPrismaClient() {
 
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: ReturnType<typeof createPrismaClient>;
+  prismaConstructor?: typeof PrismaClient;
 };
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+// A regenerated Prisma client can expose a different set of models after a dev reload.
+const cachedPrisma = globalForPrisma.prismaConstructor === PrismaClient ? globalForPrisma.prisma : undefined;
+export const prisma = cachedPrisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV === "development") {
   globalForPrisma.prisma = prisma;
+  globalForPrisma.prismaConstructor = PrismaClient;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { LiveblocksProvider, RoomProvider } from "@liveblocks/react";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 
@@ -34,6 +35,20 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
     setIsSidebarOpen(false);
     sidebarToggleRef.current?.focus();
   }
+
+  const workspace = (
+    <>
+      <main className="min-w-0 flex-1 overflow-y-auto">
+        <CanvasSaveSlot.Provider value={saveSlot}>
+          {children ?? <EditorHome onCreate={actions.openCreate} />}
+        </CanvasSaveSlot.Provider>
+      </main>
+      {project && <AiSidebar id={aiSidebarId} open={isAiSidebarOpen} onClose={() => {
+        setIsAiSidebarOpen(false);
+        aiToggleRef.current?.focus();
+      }} />}
+    </>
+  );
 
   return (
     <div className="flex h-dvh flex-col">
@@ -84,15 +99,13 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
           onCreate={actions.openCreate}
           onProjectAction={actions.openProjectAction}
         />
-        <main className="min-w-0 flex-1 overflow-y-auto">
-          <CanvasSaveSlot.Provider value={saveSlot}>
-            {children ?? <EditorHome onCreate={actions.openCreate} />}
-          </CanvasSaveSlot.Provider>
-        </main>
-        {project && <AiSidebar id={aiSidebarId} open={isAiSidebarOpen} onClose={() => {
-          setIsAiSidebarOpen(false);
-          aiToggleRef.current?.focus();
-        }} />}
+        {project ? (
+          <LiveblocksProvider authEndpoint="/api/liveblocks-auth">
+            <RoomProvider key={project.id} id={project.id} initialPresence={{ cursor: null, thinking: false }}>
+              {workspace}
+            </RoomProvider>
+          </LiveblocksProvider>
+        ) : workspace}
       </div>
       <ProjectDialogs
         controller={actions}

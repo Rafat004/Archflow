@@ -14,6 +14,9 @@ export default clerkMiddleware(
     // These handlers check the Clerk session and return their own JSON 401.
     if (
       pathname === "/api/liveblocks-auth" ||
+      pathname === "/api/ai/chat" ||
+      pathname === "/api/ai/design" ||
+      pathname === "/api/ai/design/token" ||
       pathname === "/api/projects" ||
       /^\/api\/projects\/[^/]+(?:\/(?:collaborators|canvas))?$/.test(pathname)
     ) return;

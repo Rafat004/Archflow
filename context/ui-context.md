@@ -55,6 +55,8 @@ Selected nodes show resize handles and a color toolbar. Double-click a node labe
 
 Place participant avatars in the canvas top-right corner. Show the Clerk account button beside the collaborator stack and render remote cursors in each participant's color. Activate Save in the workspace navbar to write a snapshot and see its status. The AI Workspace opens as a floating panel on the right.
 
+Submit a design prompt from the AI Architect tab. The room chat shows the sender, timestamp, and content of each message. During a design run, a status strip appears above the disabled composer. The canvas shows the latest design status and lets collaborators expand the activity history. The agent appears in the participant stack and shows a labeled cursor while processing the design.
+
 ### Node Color Palette
 
 Define these eight pairs as `NODE_COLORS` in `types/canvas.ts`. Each pair combines a dark node fill with contrasting text for readability on the dark canvas.

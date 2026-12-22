@@ -2,8 +2,6 @@
 
 import {
   ClientSideSuspense,
-  LiveblocksProvider,
-  RoomProvider,
   useRoom,
   useSelf,
   useStatus,
@@ -29,7 +27,7 @@ import "@xyflow/react/dist/style.css";
 import { CanvasNodeView } from "@/components/editor/canvas-node";
 import { CanvasEdgeView } from "@/components/editor/canvas-edge";
 import { CanvasControls } from "@/components/editor/canvas-controls";
-import { CanvasCursors, CanvasParticipants } from "@/components/editor/canvas-presence";
+import { CanvasCursors, CanvasDesignActivity, CanvasParticipants } from "@/components/editor/canvas-presence";
 import { CanvasSaveButton } from "@/components/editor/canvas-save-button";
 import type { CanvasTemplate } from "@/components/editor/starter-templates";
 import { StarterTemplatesModal } from "@/components/editor/starter-templates-modal";
@@ -54,19 +52,15 @@ const defaultEdgeOptions = {
   style: { stroke: "var(--canvas-edge-color)", strokeWidth: 1 },
 } satisfies DefaultEdgeOptions;
 
-export function ProjectCanvas({ roomId, userId, hasSavedCanvas = false }: {
-  roomId: string;
+export function ProjectCanvas({ userId, hasSavedCanvas = false }: {
   userId: string;
   hasSavedCanvas?: boolean;
 }) {
   return (
     <section aria-label="Project canvas" className="relative isolate h-full bg-base">
-      <LiveblocksProvider authEndpoint="/api/liveblocks-auth">
-        <RoomProvider key={roomId} id={roomId} initialPresence={{ cursor: null, thinking: false }}>
-          <ConnectedCanvas userId={userId} hasSavedCanvas={hasSavedCanvas} />
-          <CanvasParticipants userId={userId} />
-        </RoomProvider>
-      </LiveblocksProvider>
+      <ConnectedCanvas userId={userId} hasSavedCanvas={hasSavedCanvas} />
+      <CanvasParticipants userId={userId} />
+      <CanvasDesignActivity />
     </section>
   );
 }

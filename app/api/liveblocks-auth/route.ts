@@ -1,5 +1,6 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 
+import { ensureDesignFeeds } from "@/lib/ai-feeds";
 import { getCursorColor, getLiveblocks } from "@/lib/liveblocks";
 import { getAccessibleProject, projectIdentityFromUser } from "@/lib/project-access";
 
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
   try {
     const liveblocks = getLiveblocks();
     await liveblocks.getOrCreateRoom(project.id, { defaultAccesses: [] });
+    await ensureDesignFeeds(project.id).catch(() => console.warn("Could not initialize the design feeds."));
 
     const session = liveblocks.prepareSession(userId, {
       userInfo: {

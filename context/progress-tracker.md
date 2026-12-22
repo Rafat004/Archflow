@@ -4,14 +4,17 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
+- AI design generation uses Trigger.dev, Gemini, and the shared canvas.
 - Canvas snapshots save on demand. Hosted snapshot writes await private Blob credentials.
 
 ## Current Goal
 
-- Save canvas snapshots through the workspace Save button.
+- Generate and refine shared canvas designs from AI Architect prompts.
 
 ## Completed
 
+- Added room-scoped chat and progress feeds, with sender and timestamp validation for chat messages.
+- Connected the AI Architect composer to Trigger.dev Realtime and the Liveblocks canvas. The worker and sidebar share one completion message per run.
 - Configured shadcn/ui with the Radix Nova preset and installed `lucide-react`.
 - Generated Button, Card, Dialog, Input, Tabs, Textarea, and ScrollArea with the shadcn CLI.
 - Added the reusable `cn()` export in `lib/utils.ts` and verified that it merges conflicting Tailwind classes.
@@ -98,3 +101,16 @@ Update this file after every meaningful implementation change.
 - Production canvas GET and PUT returned JSON `401` when signed out. A rolled-back PostgreSQL test with a simulated private store covered owner and collaborator access, rejection of non-members, validation, stable blob URLs, and overwrite. The configured public store rejected a private upload. Lint, TypeScript, and the production build passed.
 - Removed timer-based snapshot writes. Chrome verified that editing, reopening an active room, and restoring a snapshot sent no background saves. Clicking Save and retrying a failed save submitted the current canvas. The test used a temporary hosted Liveblocks room and simulated snapshot storage. Lint and the production build passed.
 - Increased the pointer target on all four node connection handles. Chrome verified all 16 handle pairs using off-center drags. Each edge appeared in both browser clients and retained its chosen endpoints in a temporary Liveblocks room. Lint and the production build passed.
+- Allowed HTTPS images from `img.clerk.com` in the Next.js image configuration. Verified the image host match and confirmed that the shared navbar renders the Clerk account button on the editor home only.
+- Set `sslmode=verify-full` for the local app and Prisma CLI database connections. A read-only PostgreSQL query from each environment file passed with verified TLS and no SSL mode warning.
+- Installed Trigger.dev 4.9.10 and configured the Archflow project reference, task directory, `health-check` task, and `npm run dev:trigger` command. The SDK loaded the configuration and task, and lint and the production build passed. Development worker registration requires CLI sign-in.
+- Applied the TaskRun migration and implemented the design trigger and run token routes. A rolled-back PostgreSQL test with simulated Clerk and Trigger.dev verified validation, authorization, ownership, token scopes, and cascade deletion.
+- Connected the AI Architect composer to the design task. The worker registered and all seven edit actions passed in a temporary hosted Liveblocks room with simulated Gemini output. Invalid plans left the graph untouched and published a failure status.
+- Ran a synthetic prompt on the registered Trigger.dev worker with live Gemini. Verified both generated nodes, their connecting edge, the shared activity history in Liveblocks, and issuance of a run-scoped token.
+- Verified prompt submission and the queued response in Chrome using a simulated design endpoint.
+- Excluded generated Trigger.dev worker bundles from ESLint. Lint and the production build passed.
+- Chrome verified live room chat, malformed-message filtering, the active-run status and disabled composer, Trigger.dev completion, and new Gemini-generated nodes and edges in Liveblocks. The browser fixture simulated Clerk and the Next.js API responses while using the hosted services for run and feed updates.
+- Verified the chat and design APIs with hosted Liveblocks and a rolled-back PostgreSQL transaction. The checks covered membership, server-assigned sender names, room-only prompts, run-scoped token responses, and one final message after repeated completion requests.
+- Fixed design startup after Prisma schema regeneration by reusing the development singleton only with its matching generated client constructor. Verified replacement of a client without `TaskRun`, then ran the real design route with a simulated Clerk session and live PostgreSQL, Trigger.dev, Gemini, and Liveblocks. Added retry actions for prompts that are already in room chat.
+- Chrome verified that retrying a rejected design request sends another design request and leaves a single copy of the user message in Liveblocks. Lint, TypeScript, and the production build passed.
+- Fixed the false final-reply warning after successful runs. The sidebar accepts replies already in Liveblocks, and the completion endpoint skips Trigger.dev when the reply exists. Verified completion deduplication, lint, and TypeScript.

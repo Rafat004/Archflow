@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [new URL("https://img.clerk.com/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {
