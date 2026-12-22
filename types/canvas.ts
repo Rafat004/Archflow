@@ -1,5 +1,16 @@
 import type { Edge, Node } from "@xyflow/react";
 
+export const CANVAS_SHAPES = {
+  rectangle: { width: 160, height: 84 },
+  diamond: { width: 176, height: 128 },
+  circle: { width: 100, height: 100 },
+  pill: { width: 160, height: 64 },
+  cylinder: { width: 124, height: 120 },
+  hexagon: { width: 144, height: 104 },
+} as const;
+
+export type CanvasShape = keyof typeof CANVAS_SHAPES;
+
 export const NODE_COLORS = {
   neutral: { fill: "#1F1F1F", text: "#EDEDED" },
   blue: { fill: "#10233D", text: "#52A8FF" },
@@ -14,8 +25,12 @@ export const NODE_COLORS = {
 export interface CanvasNodeData extends Record<string, unknown> {
   label: string;
   color: keyof typeof NODE_COLORS;
-  shape: string;
+  shape: CanvasShape;
 }
 
 export type CanvasNode = Node<CanvasNodeData, "canvasNode">;
-export type CanvasEdge = Edge<Record<string, unknown>, "canvasEdge">;
+export interface CanvasEdgeData extends Record<string, unknown> {
+  label?: string;
+}
+
+export type CanvasEdge = Edge<CanvasEdgeData, "canvasEdge">;

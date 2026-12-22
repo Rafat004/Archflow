@@ -45,6 +45,7 @@
 
 - Store prebuilt templates in the codebase as static canvas snapshots.
 - Load templates into the active Liveblocks room when a user imports one.
+- Import each diagram as a single undoable change. Use fresh node and edge IDs and place the diagram beside existing content.
 - Support imports at canvas creation and at any time from within the editor.
 - Use the same node and edge schema for templates and user-created canvases.
 

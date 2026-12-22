@@ -49,6 +49,10 @@ Use smaller radii for inner elements and larger radii for outer containers.
 
 ## Canvas
 
+The shape panel floats at the bottom center of the canvas. Users can drag a preset onto the canvas or activate its button to place it at the viewport center. Each preset displays its own outline. A translucent preview follows the cursor during a drag. Selected nodes use the brand accent for their borders.
+
+Selected nodes show resize handles and a color toolbar. Double-click a node label to edit it in place. The control bar above the shape panel provides zoom, fit view, undo, and redo.
+
 ### Node Color Palette
 
 Define these eight pairs as `NODE_COLORS` in `types/canvas.ts`. Each pair combines a dark node fill with contrasting text for readability on the dark canvas.
@@ -66,4 +70,4 @@ Define these eight pairs as `NODE_COLORS` in `types/canvas.ts`. Each pair combin
 
 ### Edge Style
 
-Use smooth-step paths with arrow markers. The default edge color is `#f8fafc`. Use a thin stroke so nodes remain visually prominent.
+Use right-angle paths with rounded stroke ends and arrow markers. The default edge color is `#f8fafc`. Keep the visible stroke thin and provide a wider hit area for selection. Double-click an edge to edit its label at the path midpoint.

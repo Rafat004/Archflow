@@ -4,11 +4,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Base canvas complete.
+- Features 14 through 18 complete.
 
 ## Current Goal
 
-- Render the workspace canvas and synchronize its nodes and edges through Liveblocks.
+- Support collaborative node editing, custom edges, canvas controls, and starter diagrams.
 
 ## Completed
 
@@ -46,6 +46,15 @@ Update this file after every meaningful implementation change.
 - Added `POST /api/liveblocks-auth` to check Clerk authentication and project membership before creating or reusing a private room and issuing a token scoped to that project ID.
 - Replaced the workspace placeholder with a Liveblocks-backed React Flow canvas. Added the room loading state, connection fallback, minimap, dot grid, and shared node and edge types.
 - Verified that hosted Liveblocks updates reach the canvas and that dragging nodes, drawing edges between like handles, and deleting connected nodes sync back to the room.
+- Added six draggable shape presets. Drops create shared `canvasNode` nodes with the preset dimensions, an empty label, and the neutral color. Button activation places the chosen preset at the viewport center.
+- Registered a bordered rectangle renderer with a centered label and connection handles. Preserved the viewport on a first drop into an empty room.
+- Rendered the six stored node shapes using CSS and scalable SVG outlines. Kept centered labels and connection handles, and highlighted selected borders.
+- Added a translucent preview that uses the preset dimensions, follows the cursor, and clears on drop or cancellation.
+- Added minimum-size node resizing and inline labels. Chrome verified selection, resizing, live label updates, and Escape in a temporary Liveblocks room.
+- Added the selected node color toolbar. Chrome verified all eight swatches, the active swatch, and synchronized fill and text colors.
+- Added four-sided connections and custom right-angle edges with arrows, wider hit areas, and inline labels. Chrome checked loose connections, edge labels, and shared updates. The production build passed.
+- Added animated zoom and fit controls, shared undo and redo, and canvas shortcuts that skip editable fields. Removed the minimap. Chrome verified zoom and history actions.
+- Added Microservices, CI/CD pipeline, and Event-driven system templates with lightweight diagram previews. Imports append beside existing content with fresh IDs and can be undone as one action.
 
 ## In Progress
 
@@ -57,7 +66,7 @@ Update this file after every meaningful implementation change.
 
 ## Open Questions
 
-- None for the base canvas.
+- None for features 14 through 18.
 
 ## Architecture Decisions
 
@@ -79,3 +88,6 @@ Update this file after every meaningful implementation change.
 - The [share dialog checklist](feature-specs/09-share-dialog.md#check-when-done) is complete. Chrome used simulated API and clipboard responses. PostgreSQL tests used simulated Clerk sessions and a rolled-back transaction. A live Clerk development lookup verified profile retrieval. The production API returned JSON `401` to signed-out requests. Lint, TypeScript, and the production build passed.
 - The [Liveblocks setup](feature-specs/10-liveblocks-setup.md) passed lint, TypeScript, and the production build. The production route returned `401` when signed out. A local Liveblocks server and rolled-back PostgreSQL transaction verified token issuance, room reuse, metadata, and access revocation with simulated Clerk sessions. The local Windows server returned an error on its first room request after creating the room record. A retry succeeded and reused that record.
 - The [base canvas checklist](feature-specs/11-base-canvas.md#check-when-done) is complete. Chrome verified the loading state, connection error fallback, blank canvas, and two-way graph sync through a temporary hosted Liveblocks room. The browser harness simulated workspace authentication. The test room was cleaned up. Lint, TypeScript, and the production build passed.
+- The [shape panel checklist](feature-specs/12-shape-panel.md#check-when-done) is complete. Chrome verified all six drag payloads, drop placement on a zoomed canvas, shared node data, rejection of invalid dimensions, and keyboard insertion. The browser harness simulated workspace authentication and used a temporary hosted Liveblocks room that was cleaned up. Lint, TypeScript, and the production build passed.
+- The [node shape checklist](feature-specs/13-node-shape.md#check-when-done) is complete. Chrome verified all six outlines, SVG scaling, selected borders, and preview positioning and cleanup. Saved nodes reloaded with their stored shapes in a temporary hosted Liveblocks room using simulated workspace authentication. Lint, TypeScript, and the production build passed.
+- The checklists for [node editing](feature-specs/14-node-editing.md), [node colors](feature-specs/15-nodes-color-toolbar.md), [edges](feature-specs/16-edge-behaviour.md), [canvas controls](feature-specs/17-canvas-ergonomics.md), and [starter templates](feature-specs/18-starter-template.md) are complete. Chrome verified the integrated interactions against temporary hosted Liveblocks rooms with simulated workspace authentication. Template checks covered both empty and occupied canvases. The temporary rooms were cleaned up. Lint, TypeScript, and the final production build passed.
