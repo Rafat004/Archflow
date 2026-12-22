@@ -46,6 +46,6 @@ export function projectAccessFilter({ userId, verifiedEmails }: ProjectIdentity)
 export function getAccessibleProject(roomId: string, identity: ProjectIdentity) {
   return prisma.project.findUnique({
     where: { id: roomId, ...projectAccessFilter(identity) },
-    select: { id: true, name: true },
+    select: { id: true, name: true, canvasJsonPath: true },
   });
 }

@@ -26,6 +26,7 @@
 - PostgreSQL stores project and spec records, ownership, collaborator relationships, and task run records.
 - Vercel Blob stores and serves canvas snapshots at `canvas/{projectId}.json` and generated Markdown specs at `specs/{projectId}/{specId}.md`.
 - The database stores blob URLs in `canvasJsonPath` for canvas snapshots and `filePath` for generated specs. Spec records link back to their project.
+- Save canvas JSON through the membership-checked API when a user clicks Save. For local development, point `BLOB_READ_WRITE_TOKEN` at a private Blob store. Restore a saved canvas only when the active Liveblocks graph is empty.
 
 ## Auth and Collaboration Model
 

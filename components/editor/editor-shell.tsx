@@ -4,6 +4,8 @@ import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 
 import { EditorHome } from "@/components/editor/editor-home";
+import { AiSidebar } from "@/components/editor/ai-sidebar";
+import { CanvasSaveSlot } from "@/components/editor/canvas-save-button";
 import { EditorNavbar } from "@/components/editor/editor-navbar";
 import { ProjectDialogs } from "@/components/editor/project-dialogs";
 import { ProjectSidebar } from "@/components/editor/project-sidebar";
@@ -20,9 +22,11 @@ interface EditorShellProps extends ProjectLists {
 export function EditorShell({ children, project, ownedProjects, sharedProjects }: EditorShellProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAiSidebarOpen, setIsAiSidebarOpen] = useState(false);
+  const [saveSlot, setSaveSlot] = useState<HTMLDivElement | null>(null);
   const sidebarId = useId();
   const aiSidebarId = useId();
   const sidebarToggleRef = useRef<HTMLButtonElement>(null);
+  const aiToggleRef = useRef<HTMLButtonElement>(null);
   const actions = useProjectActions(project?.id);
   const AiSidebarIcon = isAiSidebarOpen ? PanelRightClose : PanelRightOpen;
 
@@ -39,14 +43,17 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
         onSidebarToggle={() => setIsSidebarOpen((open) => !open)}
         sidebarToggleRef={sidebarToggleRef}
         projectName={project?.name}
+        showUserButton={!project}
         actions={project && (
           <>
+            <div ref={setSaveSlot} className="empty:hidden" />
             <ShareDialog key={project.id} projectId={project.id} />
             <Button
               type="button"
               variant="ghost"
               size="sm"
               aria-label={isAiSidebarOpen ? "Close AI sidebar" : "Open AI sidebar"}
+              ref={aiToggleRef}
               aria-expanded={isAiSidebarOpen}
               aria-controls={aiSidebarId}
               onClick={() => setIsAiSidebarOpen((open) => !open)}
@@ -78,21 +85,14 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
           onProjectAction={actions.openProjectAction}
         />
         <main className="min-w-0 flex-1 overflow-y-auto">
-          {children ?? <EditorHome onCreate={actions.openCreate} />}
+          <CanvasSaveSlot.Provider value={saveSlot}>
+            {children ?? <EditorHome onCreate={actions.openCreate} />}
+          </CanvasSaveSlot.Provider>
         </main>
-        {project && (
-          <aside
-            id={aiSidebarId}
-            aria-labelledby={`${aiSidebarId}-title`}
-            hidden={!isAiSidebarOpen}
-            className="w-[min(45%,20rem)] shrink-0 overflow-y-auto border-l border-surface-border bg-surface p-4"
-          >
-            <h2 id={`${aiSidebarId}-title`} className="text-sm font-semibold text-copy-primary">
-              AI Chat
-            </h2>
-            <p className="mt-2 text-sm text-copy-secondary">AI chat will appear here.</p>
-          </aside>
-        )}
+        {project && <AiSidebar id={aiSidebarId} open={isAiSidebarOpen} onClose={() => {
+          setIsAiSidebarOpen(false);
+          aiToggleRef.current?.focus();
+        }} />}
       </div>
       <ProjectDialogs
         controller={actions}

@@ -7,6 +7,7 @@ import {
   useRoom,
   useSelf,
   useStatus,
+  useUpdateMyPresence,
 } from "@liveblocks/react/suspense";
 import { useLiveblocksFlow } from "@liveblocks/react-flow";
 import {
@@ -22,12 +23,14 @@ import {
   type DefaultEdgeOptions,
   type XYPosition,
 } from "@xyflow/react";
-import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import "@xyflow/react/dist/style.css";
 
 import { CanvasNodeView } from "@/components/editor/canvas-node";
 import { CanvasEdgeView } from "@/components/editor/canvas-edge";
 import { CanvasControls } from "@/components/editor/canvas-controls";
+import { CanvasCursors, CanvasParticipants } from "@/components/editor/canvas-presence";
+import { CanvasSaveButton } from "@/components/editor/canvas-save-button";
 import type { CanvasTemplate } from "@/components/editor/starter-templates";
 import { StarterTemplatesModal } from "@/components/editor/starter-templates-modal";
 import {
@@ -38,6 +41,8 @@ import {
 } from "@/components/editor/shape-panel";
 import { Button } from "@/components/ui/button";
 import { VIEWPORT_ANIMATION_DURATION } from "@/hooks/useKeyboardShortcuts";
+import { useCanvasRestore, useCanvasSave } from "@/hooks/use-canvas-save";
+import { readCanvasSnapshot, type CanvasSnapshot } from "@/lib/canvas-snapshot";
 import type { CanvasEdge, CanvasNode } from "@/types/canvas";
 
 const nodeTypes = { canvasNode: CanvasNodeView };
@@ -49,19 +54,24 @@ const defaultEdgeOptions = {
   style: { stroke: "var(--canvas-edge-color)", strokeWidth: 1 },
 } satisfies DefaultEdgeOptions;
 
-export function ProjectCanvas({ roomId }: { roomId: string }) {
+export function ProjectCanvas({ roomId, userId, hasSavedCanvas = false }: {
+  roomId: string;
+  userId: string;
+  hasSavedCanvas?: boolean;
+}) {
   return (
     <section aria-label="Project canvas" className="relative isolate h-full bg-base">
       <LiveblocksProvider authEndpoint="/api/liveblocks-auth">
-        <RoomProvider key={roomId} id={roomId} initialPresence={{ cursor: null, isThinking: false }}>
-          <ConnectedCanvas />
+        <RoomProvider key={roomId} id={roomId} initialPresence={{ cursor: null, thinking: false }}>
+          <ConnectedCanvas userId={userId} hasSavedCanvas={hasSavedCanvas} />
+          <CanvasParticipants userId={userId} />
         </RoomProvider>
       </LiveblocksProvider>
     </section>
   );
 }
 
-function ConnectedCanvas() {
+function ConnectedCanvas({ userId, hasSavedCanvas }: { userId: string; hasSavedCanvas: boolean }) {
   const room = useRoom();
   const status = useStatus();
 
@@ -84,7 +94,7 @@ function ConnectedCanvas() {
         </p>
       }>
         <ReactFlowProvider>
-          <CanvasFlow />
+          <CanvasFlow userId={userId} hasSavedCanvas={hasSavedCanvas} />
         </ReactFlowProvider>
       </ClientSideSuspense>
       {status === "reconnecting" && (
@@ -96,10 +106,11 @@ function ConnectedCanvas() {
   );
 }
 
-function CanvasFlow() {
+function CanvasFlow({ userId, hasSavedCanvas }: { userId: string; hasSavedCanvas: boolean }) {
   const { screenToFlowPosition, fitView } = useReactFlow<CanvasNode, CanvasEdge>();
   const room = useRoom();
   const connectionId = useSelf((self) => self.connectionId);
+  const updateMyPresence = useUpdateMyPresence();
   const canvasRef = useRef<HTMLDivElement>(null);
   const nodeSequence = useRef(0);
   const pendingTemplateFit = useRef<CanvasNode[]>([]);
@@ -110,6 +121,18 @@ function CanvasFlow() {
       edges: { initial: [] },
     });
   const [fitInitialGraph] = useState(() => nodes.length > 0);
+  const empty = nodes.length === 0 && edges.length === 0;
+  const applySnapshot = useCallback((snapshot: CanvasSnapshot) => {
+    pendingTemplateFit.current = snapshot.nodes;
+    onNodesChange(snapshot.nodes.map((item) => ({ type: "add", item })));
+    onEdgesChange(snapshot.edges.map((item) => ({ type: "add", item })));
+  }, [onNodesChange, onEdgesChange]);
+  const restore = useCanvasRestore(hasSavedCanvas && empty, applySnapshot);
+  const payload = useMemo(() => {
+    const snapshot = readCanvasSnapshot({ nodes, edges });
+    return snapshot ? JSON.stringify(snapshot) : null;
+  }, [nodes, edges]);
+  const save = useCanvasSave(room.id, payload, restore);
   const displayedEdges = useMemo(() => {
     const customNodes = new Set(nodes.filter((node) => node.type === "canvasNode").map((node) => node.id));
     // Early canvases connected to an unnamed top target handle.
@@ -200,6 +223,8 @@ function CanvasFlow() {
           onEdgesChange={onEdgesChange}
           onConnect={connectEdge}
           onDelete={onDelete}
+          onMouseMove={(event) => updateMyPresence({ cursor: screenToFlowPosition({ x: event.clientX, y: event.clientY }) })}
+          onMouseLeave={() => updateMyPresence({ cursor: null })}
           connectionMode={ConnectionMode.Loose}
           colorMode="dark"
           defaultEdgeOptions={defaultEdgeOptions}
@@ -208,9 +233,14 @@ function CanvasFlow() {
           <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="var(--border-subtle)" />
         </ReactFlow>
       </div>
+      <CanvasCursors userId={userId} />
       <ShapePanel onAddShape={addAtCenter} />
       <CanvasControls />
       <StarterTemplatesModal onImport={importTemplate} />
+      <CanvasSaveButton
+        status={restore.status === "error" ? "load-error" : restore.status === "loading" ? "loading" : save.status}
+        onClick={restore.status === "error" ? restore.retry : save.saveNow}
+      />
     </>
   );
 }

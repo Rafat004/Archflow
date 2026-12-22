@@ -15,7 +15,7 @@ export default clerkMiddleware(
     if (
       pathname === "/api/liveblocks-auth" ||
       pathname === "/api/projects" ||
-      /^\/api\/projects\/[^/]+(?:\/collaborators)?$/.test(pathname)
+      /^\/api\/projects\/[^/]+(?:\/(?:collaborators|canvas))?$/.test(pathname)
     ) return;
 
     // The home route is a redirect, so it doesn't need a return URL.

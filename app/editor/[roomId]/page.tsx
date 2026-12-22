@@ -14,8 +14,8 @@ async function Workspace({ params }: PageProps<"/editor/[roomId]">) {
 
   const lists = await getEditorProjects(identity);
   return (
-    <EditorShell {...lists} project={project}>
-      <ProjectCanvas roomId={project.id} />
+    <EditorShell {...lists} project={{ id: project.id, name: project.name }}>
+      <ProjectCanvas roomId={project.id} userId={identity.userId} hasSavedCanvas={!!project.canvasJsonPath} />
     </EditorShell>
   );
 }

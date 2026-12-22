@@ -53,6 +53,8 @@ The shape panel floats at the bottom center of the canvas. Users can drag a pres
 
 Selected nodes show resize handles and a color toolbar. Double-click a node label to edit it in place. The control bar above the shape panel provides zoom, fit view, undo, and redo.
 
+Place participant avatars in the canvas top-right corner. Show the Clerk account button beside the collaborator stack and render remote cursors in each participant's color. Activate Save in the workspace navbar to write a snapshot and see its status. The AI Workspace opens as a floating panel on the right.
+
 ### Node Color Palette
 
 Define these eight pairs as `NODE_COLORS` in `types/canvas.ts`. Each pair combines a dark node fill with contrasting text for readability on the dark canvas.

@@ -75,7 +75,12 @@ export function CanvasNodeView({ id, data, isConnectable, selected }: NodeProps<
           type="source"
           position={position}
           isConnectable={isConnectable}
-          className="z-10 opacity-0 transition-opacity group-hover/canvas-node:opacity-100 group-focus-within/canvas-node:opacity-100 [&.connectingfrom]:opacity-100 [&.connectingto]:opacity-100"
+          className={cn(
+            "z-10 opacity-0 transition-opacity group-hover/canvas-node:opacity-100 group-focus-within/canvas-node:opacity-100",
+            "[&.connectingfrom]:opacity-100 [&.connectingto]:opacity-100",
+            // Extend the pointer target around the measured handle.
+            "after:absolute after:-inset-1",
+          )}
           style={{ width: 8, height: 8, background: "var(--canvas-edge-color)", borderColor: "var(--bg-base)" }}
         />
       ))}

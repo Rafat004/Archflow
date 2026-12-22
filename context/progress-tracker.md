@@ -4,11 +4,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Features 14 through 18 complete.
+- Canvas snapshots save on demand. Hosted snapshot writes await private Blob credentials.
 
 ## Current Goal
 
-- Support collaborative node editing, custom edges, canvas controls, and starter diagrams.
+- Save canvas snapshots through the workspace Save button.
 
 ## Completed
 
@@ -55,10 +55,13 @@ Update this file after every meaningful implementation change.
 - Added four-sided connections and custom right-angle edges with arrows, wider hit areas, and inline labels. Chrome checked loose connections, edge labels, and shared updates. The production build passed.
 - Added animated zoom and fit controls, shared undo and redo, and canvas shortcuts that skip editable fields. Removed the minimap. Chrome verified zoom and history actions.
 - Added Microservices, CI/CD pipeline, and Event-driven system templates with lightweight diagram previews. Imports append beside existing content with fresh IDs and can be undone as one action.
+- Added workspace participant avatars and live, color-coded cursors. The Clerk account button appears in the canvas participant group for workspaces and in the navbar for the editor home.
+- Built the floating AI Workspace with local chat interactions, starter prompts, and a demo Specs tab.
+- Added member-only snapshot routes, manual saving from the workspace navbar, and guarded restore for empty rooms.
 
 ## In Progress
 
-- None.
+- Hosted snapshot verification is pending until a private store token is available.
 
 ## Next Up
 
@@ -66,7 +69,7 @@ Update this file after every meaningful implementation change.
 
 ## Open Questions
 
-- None for features 14 through 18.
+- The local `BLOB_READ_WRITE_TOKEN` belongs to a public store. Hosted canvas saves need a private Vercel Blob store token.
 
 ## Architecture Decisions
 
@@ -91,3 +94,7 @@ Update this file after every meaningful implementation change.
 - The [shape panel checklist](feature-specs/12-shape-panel.md#check-when-done) is complete. Chrome verified all six drag payloads, drop placement on a zoomed canvas, shared node data, rejection of invalid dimensions, and keyboard insertion. The browser harness simulated workspace authentication and used a temporary hosted Liveblocks room that was cleaned up. Lint, TypeScript, and the production build passed.
 - The [node shape checklist](feature-specs/13-node-shape.md#check-when-done) is complete. Chrome verified all six outlines, SVG scaling, selected borders, and preview positioning and cleanup. Saved nodes reloaded with their stored shapes in a temporary hosted Liveblocks room using simulated workspace authentication. Lint, TypeScript, and the production build passed.
 - The checklists for [node editing](feature-specs/14-node-editing.md), [node colors](feature-specs/15-nodes-color-toolbar.md), [edges](feature-specs/16-edge-behaviour.md), [canvas controls](feature-specs/17-canvas-ergonomics.md), and [starter templates](feature-specs/18-starter-template.md) are complete. Chrome verified the integrated interactions against temporary hosted Liveblocks rooms with simulated workspace authentication. Template checks covered both empty and occupied canvases. The temporary rooms were cleaned up. Lint, TypeScript, and the final production build passed.
+- Chrome verified [canvas presence](feature-specs/19-presence-avatar-cursors.md), the [AI Workspace shell](feature-specs/20-ai-sidebar-shell.md), and [canvas snapshots](feature-specs/21-canvas-autosave.md) with simulated workspace authentication and a temporary hosted Liveblocks room. Save and restore used simulated Blob responses in Chrome, including an edit arriving during restore.
+- Production canvas GET and PUT returned JSON `401` when signed out. A rolled-back PostgreSQL test with a simulated private store covered owner and collaborator access, rejection of non-members, validation, stable blob URLs, and overwrite. The configured public store rejected a private upload. Lint, TypeScript, and the production build passed.
+- Removed timer-based snapshot writes. Chrome verified that editing, reopening an active room, and restoring a snapshot sent no background saves. Clicking Save and retrying a failed save submitted the current canvas. The test used a temporary hosted Liveblocks room and simulated snapshot storage. Lint and the production build passed.
+- Increased the pointer target on all four node connection handles. Chrome verified all 16 handle pairs using off-center drags. Each edge appeared in both browser clients and retained its chosen endpoints in a temporary Liveblocks room. Lint and the production build passed.

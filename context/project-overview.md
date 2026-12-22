@@ -34,7 +34,7 @@
 
 - Shared real-time canvas using Liveblocks and React Flow.
 - Live cursors, presence indicators, and node and edge editing.
-- Canvas snapshots persisted to the filesystem.
+- Canvas snapshots persisted in private Vercel Blob storage.
 
 ### Starter System Designs
 

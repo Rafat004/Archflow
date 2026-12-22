@@ -11,6 +11,7 @@ interface EditorNavbarProps {
   sidebarToggleRef: Ref<HTMLButtonElement>;
   projectName?: string;
   actions?: ReactNode;
+  showUserButton?: boolean;
 }
 
 export function EditorNavbar({
@@ -20,6 +21,7 @@ export function EditorNavbar({
   sidebarToggleRef,
   projectName,
   actions,
+  showUserButton = true,
 }: EditorNavbarProps) {
   const SidebarIcon = isSidebarOpen ? PanelLeftClose : PanelLeftOpen;
 
@@ -48,7 +50,7 @@ export function EditorNavbar({
       )}
       <div className="flex items-center justify-end gap-2">
         {actions}
-        <UserButton />
+        {showUserButton && <UserButton />}
       </div>
     </header>
   );
