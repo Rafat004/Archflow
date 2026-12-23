@@ -60,6 +60,7 @@
 - The sidebar and canvas share a single Liveblocks room connection. Liveblocks persists chat in `ai-chat` and progress in `ai-status-feed`. The canvas also displays legacy progress from Storage. The agent uses the same ephemeral cursor and thinking fields as the other canvas participants.
 - The sidebar sends user messages through the authenticated chat API and subscribes to its Trigger.dev run with a run-scoped public token. Completion messages have a stable ID per run so the worker and sidebar can both publish the result safely.
 - For local development, configure `TRIGGER_SECRET_KEY`, `OPENROUTER_API_KEY`, and `LIVEBLOCKS_SECRET_KEY` in `.env.local`. Authenticate the Trigger.dev CLI and use `npm run dev:trigger` to start the worker. Set the OpenRouter and Liveblocks keys in the Trigger.dev environment for hosted runs.
+- Vercel uses the Trigger.dev production API key to queue runs. Deploy the worker separately to the same Trigger.dev production environment. Run `npx prisma generate` before `npx trigger.dev deploy --env prod --native-build --local-bundle` to bundle the generated Prisma client from the workspace. A run in `PENDING_VERSION` is waiting for an eligible worker version.
 
 ## Technical Specifications
 
