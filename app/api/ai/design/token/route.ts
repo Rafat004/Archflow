@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
   const identity = await readProjectIdentity(userId);
   const run = await prisma.taskRun.findUnique({
-    where: { runId: data.runId, userId, project: projectAccessFilter(identity) },
+    where: { runId: data.runId, userId, kind: "DESIGN", project: projectAccessFilter(identity) },
     select: { runId: true },
   });
   if (!run) return Response.json({ error: "Design run not found." }, { status: 404 });

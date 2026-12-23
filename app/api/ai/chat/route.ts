@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       });
     } else {
       const { runId } = input.data;
-      const tracked = await prisma.taskRun.findUnique({ where: { runId, projectId: roomId, userId }, select: { runId: true } });
+      const tracked = await prisma.taskRun.findUnique({ where: { runId, projectId: roomId, userId, kind: "DESIGN" }, select: { runId: true } });
       if (!tracked) return Response.json({ error: "Design run not found." }, { status: 404 });
       if (await hasDesignResult(roomId, runId)) return new Response(null, { status: 204 });
 

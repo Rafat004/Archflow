@@ -27,9 +27,9 @@ export function CanvasSaveButton({ status, onClick }: {
   }[status];
 
   return createPortal(
-    <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={onClick} title={label} aria-label={label}>
+    <Button type="button" size="sm" variant="ghost" className="lift-button h-8 rounded-xl sm:h-9 sm:px-3" disabled={pending} onClick={onClick} title={label} aria-label={label}>
       <Icon aria-hidden="true" className={pending ? "motion-safe:animate-spin" : undefined} />
-      <span aria-live="polite" className="sr-only sm:not-sr-only">{label}</span>
+      <span aria-live="polite" className="sr-only md:not-sr-only">{label}</span>
     </Button>,
     slot,
   );

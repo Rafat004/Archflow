@@ -1,7 +1,7 @@
 "use client";
 
 import { LiveblocksProvider, RoomProvider } from "@liveblocks/react";
-import { PanelRightClose, PanelRightOpen } from "lucide-react";
+import { PanelRightClose, Sparkles } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 
 import { EditorHome } from "@/components/editor/editor-home";
@@ -29,7 +29,7 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
   const sidebarToggleRef = useRef<HTMLButtonElement>(null);
   const aiToggleRef = useRef<HTMLButtonElement>(null);
   const actions = useProjectActions(project?.id);
-  const AiSidebarIcon = isAiSidebarOpen ? PanelRightClose : PanelRightOpen;
+  const AiSidebarIcon = isAiSidebarOpen ? PanelRightClose : Sparkles;
 
   function closeSidebar() {
     setIsSidebarOpen(false);
@@ -40,7 +40,7 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
     <>
       <main className="min-w-0 flex-1 overflow-y-auto">
         <CanvasSaveSlot.Provider value={saveSlot}>
-          {children ?? <EditorHome onCreate={actions.openCreate} />}
+          {children ?? <EditorHome ownedProjects={ownedProjects} sharedProjects={sharedProjects} onCreate={actions.openCreate} />}
         </CanvasSaveSlot.Provider>
       </main>
       {project && <AiSidebar id={aiSidebarId} open={isAiSidebarOpen} onClose={() => {
@@ -51,7 +51,7 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
   );
 
   return (
-    <div className="flex h-dvh flex-col">
+    <div className="studio-backdrop flex h-dvh flex-col">
       <EditorNavbar
         sidebarId={sidebarId}
         isSidebarOpen={isSidebarOpen}
@@ -67,6 +67,7 @@ export function EditorShell({ children, project, ownedProjects, sharedProjects }
               type="button"
               variant="ghost"
               size="sm"
+              className="lift-button lift-button-ai h-8 rounded-xl sm:h-9 sm:px-3"
               aria-label={isAiSidebarOpen ? "Close AI sidebar" : "Open AI sidebar"}
               ref={aiToggleRef}
               aria-expanded={isAiSidebarOpen}

@@ -69,12 +69,12 @@ export function StarterTemplatesModal({ onImport }: { onImport: (template: Canva
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button type="button" variant="outline" size="sm" className="absolute top-4 left-4 z-[6]">
+        <Button type="button" variant="outline" size="sm" className="lift-button lift-button-neutral absolute top-4 left-4 z-[6] h-9 rounded-xl px-3">
           <LayoutTemplate aria-hidden="true" />
           Starter templates
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[min(90dvh,44rem)] grid-rows-[auto_minmax(0,1fr)] rounded-3xl bg-elevated sm:max-w-3xl">
+      <DialogContent className="glass-panel max-h-[min(90dvh,44rem)] grid-rows-[auto_minmax(0,1fr)] rounded-3xl motion-reduce:animate-none sm:max-w-3xl">
         <DialogHeader className="pr-6">
           <DialogTitle>Starter templates</DialogTitle>
           <DialogDescription>Add a prebuilt diagram to this canvas.</DialogDescription>

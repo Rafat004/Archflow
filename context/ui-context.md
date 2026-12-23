@@ -2,27 +2,28 @@
 
 ## Theme
 
-Archflow uses a dark-only theme with near-black backgrounds, layered surfaces, and vivid accents for interactive elements.
+Archflow uses a dark plum theme with frosted floating panels, lime primary actions, and lavender AI actions. Primary buttons use a raised shadow and press into it on activation. Focus rings remain visible on interactive controls.
 
 Define colors as CSS custom properties in [globals.css](../app/globals.css) and map them to Tailwind tokens with `@theme inline`. Components should use those tokens and avoid hardcoded hex values and raw Tailwind palette classes such as `zinc-*`.
 
 | Role | CSS Variable | Hex / Value |
 | --- | --- | --- |
-| Page background | `--bg-base` | `#080809` |
-| Surface | `--bg-surface` | `#111114` |
-| Elevated surface | `--bg-elevated` | `#18181c` |
-| Subtle surface | `--bg-subtle` | `#1e1e23` |
-| Default border | `--border-default` | `#2a2a30` |
-| Subtle border | `--border-subtle` | `#3a3a42` |
-| Primary text | `--text-primary` | `#f0f0f4` |
-| Secondary text | `--text-secondary` | `#c0c0cc` |
-| Muted text | `--text-muted` | `#808090` |
-| Faint text | `--text-faint` | `#505060` |
-| Brand accent | `--accent-primary` | `#00c8d4` (cyan) |
-| Brand dim | `--accent-primary-dim` | `rgba(0, 200, 212, 0.12)` |
-| AI accent | `--accent-ai` | `#6457f9` (indigo-purple) |
-| AI text | `--accent-ai-text` | `#8b82ff` |
-| Error | `--state-error` | `#ff4d4f` |
+| Page background | `--bg-base` | `#100e1a` |
+| Surface | `--bg-surface` | `#191527` |
+| Elevated surface | `--bg-elevated` | `#251e37` |
+| Subtle surface | `--bg-subtle` | `#302641` |
+| Default border | `--border-default` | `#3d3351` |
+| Subtle border | `--border-subtle` | `#514265` |
+| Primary text | `--text-primary` | `#faf5ff` |
+| Secondary text | `--text-secondary` | `#cfc5df` |
+| Muted text | `--text-muted` | `#a79bb9` |
+| Faint text | `--text-faint` | `#776984` |
+| Brand accent | `--accent-primary` | `#d5fa79` (lime) |
+| Brand dim | `--accent-primary-dim` | `rgb(213 250 121 / 13%)` |
+| AI accent | `--accent-ai` | `#7354e8` (violet) |
+| AI text and actions | `--accent-ai-text` | `#c1adff` (lavender) |
+| Secondary accent | `--accent-peach` | `#ffb295` |
+| Error | `--state-error` | `#ff818f` |
 | Success | `--state-success` | `#34d399` |
 | Warning | `--state-warning` | `#fbbf24` |
 
@@ -32,10 +33,11 @@ Use the mapped Tailwind utilities, such as `bg-base`, `bg-surface`, `text-copy-p
 
 | Role | Font | CSS Variable |
 | --- | --- | --- |
+| Display headings and primary buttons | Nunito | `--font-nunito` |
 | UI text | Geist Sans | `--font-geist-sans` |
 | Code and monospace text | Geist Mono | `--font-geist-mono` |
 
-Load both fonts with `next/font/google` and apply their CSS variables to the `<html>` element. Use Geist Sans for the base body font with `antialiased`.
+Load fonts with `next/font/google` and apply their CSS variables to the `<html>` element. Use Geist Sans for body text and heavy Nunito weights for headings and primary actions.
 
 ## Border Radius
 
@@ -47,6 +49,12 @@ Use smaller radii for inner elements and larger radii for outer containers.
 | Cards and panels | `rounded-2xl` |
 | Modals and overlays | `rounded-3xl` |
 
+## Editor Home and Motion
+
+The editor home offers a New Project action, an animated example architecture, and direct links to owned and shared projects. The project drawer also provides rename and delete actions for owned projects.
+
+Use brief entrance animations, panel slides, and button press feedback. Honor `prefers-reduced-motion` for decorative movement.
+
 ## Canvas
 
 The shape panel floats at the bottom center of the canvas. Users can drag a preset onto the canvas or activate its button to place it at the viewport center. Each preset displays its own outline. A translucent preview follows the cursor during a drag. Selected nodes use the brand accent for their borders.
@@ -56,6 +64,8 @@ Selected nodes show resize handles and a color toolbar. Double-click a node labe
 Place participant avatars in the canvas top-right corner. Show the Clerk account button beside the collaborator stack and render remote cursors in each participant's color. Activate Save in the workspace navbar to write a snapshot and see its status. The AI Workspace opens as a floating panel on the right.
 
 Submit a design prompt from the AI Architect tab. The room chat shows the sender, timestamp, and content of each message. During a design run, a status strip appears above the disabled composer. The canvas shows the latest design status and lets collaborators expand the activity history. The agent appears in the participant stack and shows a labeled cursor while processing the design.
+
+The Specs tab generates a Markdown specification from the active canvas and recent architecture chat. It shows the generation status and lists saved specs by filename and creation date. Open a spec in the keyboard-accessible Markdown preview or download it from the list or preview.
 
 ### Node Color Palette
 

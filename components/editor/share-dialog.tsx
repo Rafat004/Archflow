@@ -15,9 +15,9 @@ export function ShareDialog({ projectId }: { projectId: string }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button type="button" variant="outline" size="sm" aria-label="Share project">
+        <Button type="button" variant="outline" size="sm" className="lift-button lift-button-neutral h-8 rounded-xl sm:h-9 sm:px-3" aria-label="Share project">
           <Share2 aria-hidden="true" />
-          <span className="hidden sm:inline">Share</span>
+          <span className="hidden md:inline">Share</span>
         </Button>
       </DialogTrigger>
       <EditorDialogContent title="Share project" description="View who has access to this workspace.">

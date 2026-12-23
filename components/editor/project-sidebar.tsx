@@ -28,7 +28,7 @@ export function ProjectSidebar({
         href={`/editor/${encodeURIComponent(project.id)}`}
         prefetch={false}
         aria-current={activeProjectId === project.id ? "page" : undefined}
-        className="block min-w-0 flex-1 break-words text-copy-primary hover:text-brand aria-[current=page]:text-brand"
+        className="block min-w-0 flex-1 break-words rounded-lg px-2 py-1.5 text-sm font-semibold text-copy-primary hover:bg-ai/10 hover:text-ai-text aria-[current=page]:bg-accent-dim aria-[current=page]:text-brand"
         onClick={onClose}
       >
         {project.name}
@@ -54,12 +54,12 @@ export function ProjectSidebar({
         }
       }}
       className={cn(
-        "absolute inset-y-0 left-0 z-10 flex w-80 max-w-[calc(100%-2.5rem)] flex-col rounded-r-2xl border-r border-surface-border bg-surface transition-transform duration-200 ease-out motion-reduce:transition-none",
-        !isOpen && "-translate-x-full",
+        "glass-panel absolute inset-y-3 left-3 z-10 flex w-80 max-w-[calc(100%-2.5rem)] flex-col rounded-3xl border border-surface-border transition-[translate,opacity,visibility] duration-250 ease-out motion-reduce:transition-none",
+        !isOpen && "invisible -translate-x-[calc(100%+1rem)] opacity-0",
       )}
     >
       <div className="flex shrink-0 items-center justify-between gap-3 p-4">
-        <h2 id={titleId} className="text-sm font-semibold text-copy-primary">
+        <h2 id={titleId} className="text-xl font-black tracking-tight text-copy-primary">
           Projects
         </h2>
         <Button
@@ -78,7 +78,7 @@ export function ProjectSidebar({
         defaultValue={sharedProjects.some((project) => project.id === activeProjectId) ? "shared" : "mine"}
         className="min-h-0 flex-1 px-4"
       >
-        <TabsList aria-label="Project lists" className="w-full shrink-0">
+        <TabsList aria-label="Project lists" className="w-full shrink-0 bg-base/55 font-heading font-extrabold">
           <TabsTrigger value="mine">My Projects</TabsTrigger>
           <TabsTrigger value="shared">Shared</TabsTrigger>
         </TabsList>
@@ -131,7 +131,7 @@ export function ProjectSidebar({
       </Tabs>
 
       <div className="shrink-0 border-t border-surface-border p-4">
-        <Button type="button" className="w-full" onClick={(event) => onCreate(event.currentTarget)}>
+        <Button type="button" className="lift-button h-10 w-full rounded-xl" onClick={(event) => onCreate(event.currentTarget)}>
           <Plus aria-hidden="true" data-icon="inline-start" />
           New Project
         </Button>

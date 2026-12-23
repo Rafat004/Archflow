@@ -17,8 +17,10 @@ export default clerkMiddleware(
       pathname === "/api/ai/chat" ||
       pathname === "/api/ai/design" ||
       pathname === "/api/ai/design/token" ||
+      pathname === "/api/ai/spec" ||
+      pathname === "/api/ai/spec/token" ||
       pathname === "/api/projects" ||
-      /^\/api\/projects\/[^/]+(?:\/(?:collaborators|canvas))?$/.test(pathname)
+      /^\/api\/projects\/[^/]+(?:\/(?:collaborators|canvas|specs(?:\/[^/]+(?:\/download)?)?))?$/.test(pathname)
     ) return;
 
     // The home route is a redirect, so it doesn't need a return URL.

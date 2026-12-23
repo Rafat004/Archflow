@@ -54,11 +54,18 @@
 
 ## AI Design Generation
 
+- Design and specification generation use OpenRouter's free Nemotron 3.5 Super VL model (`nvidia/nemotron-3.5-super-vl:free`). Requests cap the prompt, completion, and request prices at zero.
 - The design API checks project membership and queues the Trigger.dev task. The project ID is also the Liveblocks room ID.
-- The task uses Gemini to plan canvas edits and applies the validated plan through Liveblocks React Flow. New nodes use preset sizes and appear in a spaced grid beside existing nodes.
+- The task requests a structured canvas plan, validates the result against the canvas action schema, and applies it through Liveblocks React Flow. New nodes use preset sizes and appear in a spaced grid beside existing nodes.
 - The sidebar and canvas share a single Liveblocks room connection. Liveblocks persists chat in `ai-chat` and progress in `ai-status-feed`. The canvas also displays legacy progress from Storage. The agent uses the same ephemeral cursor and thinking fields as the other canvas participants.
 - The sidebar sends user messages through the authenticated chat API and subscribes to its Trigger.dev run with a run-scoped public token. Completion messages have a stable ID per run so the worker and sidebar can both publish the result safely.
-- For local development, configure `TRIGGER_SECRET_KEY`, `GEMINI_API_KEY`, and `LIVEBLOCKS_SECRET_KEY` in `.env.local`. Authenticate the Trigger.dev CLI and use `npm run dev:trigger` to start the worker. The hosted worker requires the Gemini and Liveblocks keys in its Trigger.dev environment.
+- For local development, configure `TRIGGER_SECRET_KEY`, `OPENROUTER_API_KEY`, and `LIVEBLOCKS_SECRET_KEY` in `.env.local`. Authenticate the Trigger.dev CLI and use `npm run dev:trigger` to start the worker. Set the OpenRouter and Liveblocks keys in the Trigger.dev environment for hosted runs.
+
+## Technical Specifications
+
+- The spec API resolves project access from the room ID, validates the supplied canvas and chat context, and records the queued run as a specification run. Run owners with project access can request a one-hour, single-run read token.
+- A Trigger.dev worker uses the same free OpenRouter model to generate Markdown and stores it in private Vercel Blob. PostgreSQL stores only the specification ID, project association, file reference, and creation date.
+- Members list, preview, and download specs through the project API. The preview and download handlers check the project association before reading the private file.
 
 ## Invariants
 

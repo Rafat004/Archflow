@@ -20,7 +20,7 @@ export function CanvasControls() {
     <div
       role="group"
       aria-label="Canvas controls"
-      className="absolute bottom-[4.5rem] left-4 z-[6] flex items-center gap-1 rounded-full border border-surface-border bg-elevated p-1.5"
+      className="glass-panel absolute bottom-[4.5rem] left-4 z-[6] flex items-center gap-1 rounded-full border border-surface-border p-1.5"
     >
       <Button type="button" variant="ghost" size="icon-sm" className="rounded-full" aria-label="Zoom out" title="Zoom out" onClick={() => void flow.zoomOut(viewportOptions)}>
         <Minus aria-hidden="true" />

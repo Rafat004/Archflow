@@ -25,12 +25,12 @@ export function EditorDialogContent({
 }: EditorDialogContentProps) {
   return (
     <DialogContent
-      className="overflow-hidden rounded-3xl bg-elevated text-copy-primary"
+      className="glass-panel overflow-hidden rounded-3xl p-5 text-copy-primary motion-reduce:animate-none"
       onOpenAutoFocus={onOpenAutoFocus}
       onCloseAutoFocus={onCloseAutoFocus}
     >
       <DialogHeader className="pr-6">
-        <DialogTitle>{title}</DialogTitle>
+        <DialogTitle className="text-xl font-black tracking-tight">{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       {children}

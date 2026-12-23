@@ -81,7 +81,7 @@ export function ShapePanel({ onAddShape }: { onAddShape: (preset: ShapePreset) =
     <div
       role="group"
       aria-label="Canvas shapes"
-      className="absolute bottom-4 left-1/2 z-[6] flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-surface-border bg-elevated p-1.5"
+      className="glass-panel absolute bottom-4 left-1/2 z-[6] flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-surface-border p-1.5"
     >
       <canvas
         ref={nativeDragImage}
@@ -103,7 +103,7 @@ export function ShapePanel({ onAddShape }: { onAddShape: (preset: ShapePreset) =
             aria-label={`Add ${shape}`}
             title={`Add ${shape}`}
             draggable
-            className="shrink-0 cursor-grab rounded-full text-copy-secondary active:cursor-grabbing"
+            className="shrink-0 cursor-grab rounded-full text-copy-secondary hover:text-brand active:cursor-grabbing"
             onDragStart={(event) => {
               event.dataTransfer.setData(CANVAS_SHAPE_MIME_TYPE, JSON.stringify(preset));
               event.dataTransfer.effectAllowed = "copy";

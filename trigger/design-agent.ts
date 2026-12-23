@@ -1,4 +1,3 @@
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { mutateFlow } from "@liveblocks/react-flow/node";
 import { logger, task } from "@trigger.dev/sdk";
 import { generateText, Output } from "ai";
@@ -9,6 +8,7 @@ import { getLiveblocks } from "@/lib/liveblocks";
 import { CANVAS_SHAPES, NODE_COLORS, type CanvasEdge, type CanvasNode } from "@/types/canvas";
 import { AI_STATUS_FEED, designResultText } from "@/types/tasks";
 import { applyDesignPlan, designPlanSchema } from "./design-plan";
+import { nemotronFreeModel } from "./openrouter";
 
 const instructions = [
   "You design software architecture diagrams in Archflow. Return only structured canvas actions.",
@@ -34,7 +34,7 @@ export const designAgent = task({
   queue: { name: "design-agent", concurrencyLimit: 1 },
   maxDuration: 120,
   retry: { maxAttempts: 1 },
-  run: async ({ prompt, roomId }: { prompt: string; roomId: string }, { ctx }) => {
+  run: async ({ prompt, roomId }: { prompt: string; roomId: string }, { ctx, signal }) => {
     const client = getLiveblocks();
     const runId = ctx.run.id;
     const userId = `archflow-ai-${runId}`;
@@ -81,18 +81,15 @@ export const designAgent = task({
       });
       await Promise.all([publish("processing", "Archflow AI is planning canvas changes."), setPresence(true)]);
 
-      const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-      if (!apiKey) throw new Error("Set GEMINI_API_KEY in the Trigger.dev worker environment.");
-      const google = createGoogleGenerativeAI({ apiKey });
-      const { output } = await generateText({
-        model: google("gemini-3.1-flash-lite"),
+      const { output: plan } = await generateText({
+        model: nemotronFreeModel(),
         system: instructions,
         prompt: `Design request:\n${prompt}\n\nExisting canvas JSON:\n${graph}`,
-        output: Output.json(),
+        output: Output.object({ name: "canvas_actions", schema: designPlanSchema }),
         maxOutputTokens: 8192,
-        abortSignal: AbortSignal.timeout(75_000),
+        maxRetries: 0,
+        abortSignal: AbortSignal.any([signal, AbortSignal.timeout(75_000)]),
       });
-      const plan = designPlanSchema.parse(output);
 
       if (plan.actions.length) {
         await mutateFlow<CanvasNode, CanvasEdge>({ client, roomId }, (flow) => {

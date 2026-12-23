@@ -1,7 +1,13 @@
+enum TaskRunKind {
+  DESIGN
+  SPEC
+}
+
 model TaskRun {
   runId     String   @id
   projectId String
   userId    String
+  kind      TaskRunKind @default(DESIGN)
   createdAt DateTime @default(now())
   project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 

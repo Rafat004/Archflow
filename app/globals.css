@@ -7,28 +7,29 @@
 :root {
   color-scheme: dark;
 
-  --bg-base: #080809;
-  --bg-surface: #111114;
-  --bg-elevated: #18181c;
-  --bg-subtle: #1e1e23;
-  --border-default: #2a2a30;
-  --border-subtle: #3a3a42;
-  --text-primary: #f0f0f4;
-  --text-secondary: #c0c0cc;
-  --text-muted: #808090;
-  --text-faint: #505060;
-  --accent-primary: #00c8d4;
-  --accent-primary-dim: rgba(0, 200, 212, 0.12);
-  --accent-ai: #6457f9;
-  --accent-ai-text: #8b82ff;
-  --state-error: #ff4d4f;
+  --bg-base: #100e1a;
+  --bg-surface: #191527;
+  --bg-elevated: #251e37;
+  --bg-subtle: #302641;
+  --border-default: #3d3351;
+  --border-subtle: #514265;
+  --text-primary: #faf5ff;
+  --text-secondary: #cfc5df;
+  --text-muted: #a79bb9;
+  --text-faint: #776984;
+  --accent-primary: #d5fa79;
+  --accent-primary-dim: rgb(213 250 121 / 13%);
+  --accent-ai: #7354e8;
+  --accent-ai-text: #c1adff;
+  --accent-peach: #ffb295;
+  --state-error: #ff818f;
   --state-success: #34d399;
   --state-warning: #fbbf24;
   --canvas-edge-color: #f8fafc;
 
-  --radius-inline-ui: 0.75rem;
-  --radius-panel: 1rem;
-  --radius-overlay: 1.5rem;
+  --radius-inline-ui: 0.875rem;
+  --radius-panel: 1.25rem;
+  --radius-overlay: 1.75rem;
 
   /* Semantic colors shared by the generated shadcn/ui primitives. */
   --background: var(--bg-base);
@@ -53,7 +54,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-nunito);
   --font-mono: var(--font-geist-mono);
 
   --color-base: var(--bg-base);
@@ -70,6 +71,7 @@
   --color-accent-dim: var(--accent-primary-dim);
   --color-ai: var(--accent-ai);
   --color-ai-text: var(--accent-ai-text);
+  --color-peach: var(--accent-peach);
   --color-error: var(--state-error);
   --color-success: var(--state-success);
   --color-warning: var(--state-warning);
@@ -108,6 +110,90 @@
   body {
     @apply bg-base font-sans text-copy-primary;
   }
+
+  h1, h2, h3 {
+    font-family: var(--font-nunito), var(--font-geist-sans), sans-serif;
+  }
+}
+
+.studio-backdrop {
+  background:
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--accent-ai), transparent 78%), transparent 52%),
+    radial-gradient(ellipse at 0% 90%, color-mix(in srgb, var(--accent-peach), transparent 93%), transparent 54%),
+    var(--bg-base);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--bg-elevated), transparent 9%),
+    color-mix(in srgb, var(--bg-surface), transparent 14%));
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--text-primary), transparent 92%),
+    0 12px 30px color-mix(in srgb, var(--bg-base), black 30%);
+}
+
+.lift-button {
+  --button-face: var(--accent-primary);
+  --button-ink: var(--bg-base);
+  --button-depth: color-mix(in srgb, var(--button-face), var(--bg-base) 48%);
+  border-color: color-mix(in srgb, var(--button-face), var(--text-primary) 18%);
+  background: var(--button-face);
+  color: var(--button-ink);
+  box-shadow: 0 3px var(--button-depth);
+  font-family: var(--font-nunito), var(--font-geist-sans), sans-serif;
+  font-weight: 900;
+  transition: background-color 160ms ease, box-shadow 160ms ease, translate 160ms ease;
+}
+
+.lift-button-ai {
+  --button-face: var(--accent-ai-text);
+}
+
+.lift-button-neutral {
+  --button-face: var(--bg-subtle);
+  --button-ink: var(--text-primary);
+}
+
+.lift-button:enabled:hover {
+  background: color-mix(in srgb, var(--button-face), var(--text-primary) 18%);
+  translate: 0 -1px;
+  box-shadow: 0 4px var(--button-depth);
+}
+
+.lift-button:enabled:active {
+  translate: 0 2px;
+  box-shadow: 0 1px var(--button-depth);
+}
+
+.lift-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.diagram-grid {
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 19px 19px;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 80%);
+}
+
+@keyframes studio-appear {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes diagram-flow {
+  from { background-position: 0 0; }
+  to { background-position: 24px 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-appear { animation: studio-appear 420ms cubic-bezier(.2, .7, .3, 1) both; }
+  .diagram-flow { animation: diagram-flow 1.5s linear 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift-button { transition: none; }
+  .lift-button:enabled:is(:hover, :active) { translate: none; }
 }
 
 @layer components {

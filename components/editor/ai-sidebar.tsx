@@ -1,16 +1,17 @@
 import { useFeedMessages, useRoom } from "@liveblocks/react";
 import { useRealtimeRun } from "@trigger.dev/react-hooks";
-import { ArrowUp, Bot, Download, FileText, LoaderCircle, X } from "lucide-react";
+import { ArrowUp, Bot, LoaderCircle, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { SpecsPanel } from "@/components/editor/specs-panel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { AI_CHAT_FEED, AI_STATUS_FEED, chatMessageSchema, designActivitySchema, designResultMessageId, designResultText, designRunSchema, type DesignRun } from "@/types/tasks";
 
 const prompts = ["Design an e-commerce backend", "Create a chat app architecture", "Build a CI/CD pipeline"];
-const tabClass = "text-copy-muted dark:text-copy-muted dark:data-active:border-transparent dark:data-active:bg-accent-dim dark:data-active:text-brand";
+const tabClass = "font-heading font-extrabold text-copy-muted dark:text-copy-muted dark:data-active:border-ai-text/25 dark:data-active:bg-ai/20 dark:data-active:text-ai-text";
 
 function DesignRunSubscription({ run, onComplete, onError }: {
   run: DesignRun;
@@ -32,7 +33,7 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
   const chat = useFeedMessages(AI_CHAT_FEED);
   const { messages: statusMessages } = useFeedMessages(AI_STATUS_FEED);
   const [draft, setDraft] = useState("");
-  const [showSpecNotice, setShowSpecNotice] = useState(false);
+  const [tab, setTab] = useState("architect");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [failedPrompt, setFailedPrompt] = useState<string | null>(null);
@@ -115,25 +116,25 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
         }
       }}
       className={cn(
-        "absolute inset-y-3 right-3 z-[9] flex w-[min(24rem,calc(100%-1.5rem))] flex-col overflow-hidden rounded-2xl border border-surface-border bg-base/95 shadow-xl transition-[transform,opacity,visibility] duration-200 ease-out motion-reduce:transition-none",
+        "glass-panel absolute inset-y-3 right-3 z-[9] flex w-[min(25rem,calc(100%-1.5rem))] flex-col overflow-hidden rounded-3xl border border-ai-text/25 transition-[translate,opacity,visibility] duration-250 ease-out motion-reduce:transition-none",
         !open && "invisible translate-x-[calc(100%+0.75rem)] opacity-0",
       )}
     >
       {run && <DesignRunSubscription key={`${run.runId}-${subscriptionAttempt}`} run={run} onComplete={(succeeded) => void finishRun(succeeded)} onError={showTrackingError} />}
-      <header className="flex shrink-0 items-center gap-3 border-b border-surface-border p-4">
-        <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-ai/15 text-ai-text">
-          <Bot aria-hidden="true" className="size-5" />
+      <header className="flex shrink-0 items-center gap-3 border-b border-ai-text/15 bg-linear-to-r from-ai/20 to-transparent p-4">
+        <div className="grid size-11 shrink-0 place-items-center rounded-2xl border border-ai-text/35 bg-ai/25 text-ai-text">
+          <Sparkles aria-hidden="true" className="size-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 id={`${id}-title`} className="text-sm font-semibold text-copy-primary">AI Workspace</h2>
+          <h2 id={`${id}-title`} className="text-xl font-black tracking-tight text-copy-primary">AI Workspace</h2>
           <p className="text-xs text-copy-muted">Collaborate with Archflow</p>
         </div>
         <Button type="button" size="icon-sm" variant="ghost" aria-label="Close AI Workspace" onClick={onClose}>
           <X aria-hidden="true" />
         </Button>
       </header>
-      <Tabs defaultValue="architect" className="min-h-0 flex-1 gap-0">
-        <TabsList aria-label="AI Workspace views" className="mx-4 mt-3 flex w-auto shrink-0 bg-subtle">
+      <Tabs value={tab} onValueChange={setTab} className="min-h-0 flex-1 gap-0">
+        <TabsList aria-label="AI Workspace views" className="mx-4 mt-3 flex h-9 w-auto shrink-0 bg-base/55">
           <TabsTrigger value="architect" className={tabClass}>AI Architect</TabsTrigger>
           <TabsTrigger value="specs" className={tabClass}>Specs</TabsTrigger>
         </TabsList>
@@ -148,8 +149,8 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
               : chat.isLoading ? <p role="status" className="text-xs text-copy-muted">Loading chat…</p>
               : messages.length ? messages.map(({ id, role, content, sender, timestamp }) => (
               <article key={id} className={cn(
-                "max-w-[88%] rounded-xl px-3 py-2 text-sm wrap-anywhere whitespace-pre-wrap",
-                role === "user" ? "self-end border-2 border-brand/50 bg-accent-dim text-copy-primary" : "self-start border border-surface-border bg-elevated text-ai-text",
+                "max-w-[92%] rounded-2xl px-3 py-2.5 text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap",
+                role === "user" ? "self-end rounded-br-sm border border-brand/35 bg-accent-dim text-copy-primary" : "self-start rounded-bl-sm border border-ai-text/25 bg-ai/12 text-copy-primary",
               )}>
                 <div className="mb-1 flex flex-wrap items-baseline gap-x-2 text-xs text-copy-secondary">
                   <span className="font-medium">{sender}</span>
@@ -161,11 +162,13 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
               </article>
             )) : (
               <div className="m-auto grid w-full max-w-65 justify-items-center gap-3 py-2 text-center">
-                <Bot aria-hidden="true" className="size-7 text-ai-text" />
-                <p className="text-sm text-copy-secondary">Describe a system you want to design.</p>
+                <span className="grid size-12 place-items-center rounded-2xl border border-ai-text/25 bg-ai/20 text-ai-text">
+                  <Bot aria-hidden="true" className="size-6" />
+                </span>
+                <p className="font-heading text-base font-extrabold text-copy-primary">Describe a system you want to design.</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {prompts.map((prompt) => (
-                    <Button key={prompt} type="button" variant="ghost" size="sm" className="rounded-full bg-subtle text-ai-text" disabled={busy} onClick={() => {
+                    <Button key={prompt} type="button" variant="outline" size="sm" className="h-8 rounded-xl border-ai-text/25 text-ai-text hover:text-copy-primary dark:bg-ai/10 dark:hover:bg-ai/25" disabled={busy} onClick={() => {
                       setDraft(prompt);
                       composer.current?.focus();
                     }}>
@@ -176,7 +179,7 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
               </div>
             )}
           </div>
-          <form className="grid shrink-0 gap-2 border-t border-surface-border p-4" onSubmit={(event) => {
+          <form className="grid shrink-0 gap-2 border-t border-surface-border bg-base/30 p-4" onSubmit={(event) => {
             event.preventDefault();
             submitPrompt();
           }}>
@@ -193,7 +196,7 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
               ref={composer}
               aria-label="Architecture prompt"
               placeholder="Describe your system"
-              className="min-h-[72px] max-h-[160px] resize-none overflow-y-auto"
+              className="min-h-[72px] max-h-[160px] resize-none overflow-y-auto rounded-2xl border-ai-text/25 px-3 text-copy-primary dark:bg-base/65"
               value={draft}
               disabled={busy}
               maxLength={4000}
@@ -212,29 +215,15 @@ export function AiSidebar({ id, open, onClose }: { id: string; open: boolean; on
                   {failedPrompt ? "Retry design" : "Run last prompt"}
                 </Button>
               )}
-              <Button type="submit" size="sm" className="bg-ai text-white hover:bg-ai/85" disabled={!draft.trim() || busy}>
-                {busy ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <ArrowUp aria-hidden="true" />}
+              <Button type="submit" size="sm" className="lift-button lift-button-ai h-9 rounded-xl px-3" disabled={!draft.trim() || busy}>
+                {busy ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : <ArrowUp aria-hidden="true" />}
                 {run ? "Designing…" : isSubmitting ? "Sending…" : "Send"}
               </Button>
             </div>
           </form>
         </TabsContent>
-        <TabsContent value="specs" className="min-h-0 overflow-y-auto p-4">
-          <Button type="button" size="sm" className="bg-ai text-white hover:bg-ai/85" onClick={() => setShowSpecNotice(true)}>
-            <FileText aria-hidden="true" />
-            Generate Spec
-          </Button>
-          {showSpecNotice && <p role="status" className="mt-2 text-xs text-copy-muted">Spec generation is coming in a later update.</p>}
-          <article className="mt-3 flex items-start gap-3 rounded-xl border border-surface-border bg-elevated p-3">
-            <FileText aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ai-text" />
-            <div className="min-w-0 flex-1">
-              <h3 className="font-medium text-copy-primary">Demo architecture spec</h3>
-              <p className="mt-1 text-xs text-copy-muted">An example overview of services, data flow, and deployment.</p>
-            </div>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="Download demo spec" disabled>
-              <Download aria-hidden="true" />
-            </Button>
-          </article>
+        <TabsContent forceMount value="specs" className="min-h-0 overflow-y-auto p-4 data-[state=inactive]:hidden">
+          <SpecsPanel chatHistory={messages} visible={open && tab === "specs"} />
         </TabsContent>
       </Tabs>
     </aside>

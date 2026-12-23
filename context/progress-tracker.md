@@ -4,15 +4,17 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- AI design generation uses Trigger.dev, Gemini, and the shared canvas.
-- Canvas snapshots save on demand. Hosted snapshot writes await private Blob credentials.
+- AI design generation uses Trigger.dev, OpenRouter's free Nemotron 3.5 Super VL model, and the shared canvas.
+- Architecture specifications generate in the background and use private Blob storage.
 
 ## Current Goal
 
-- Generate and refine shared canvas designs from AI Architect prompts.
+- Generate, preview, and download technical specifications from shared canvas designs.
 
 ## Completed
 
+- Added the specification task, ownership-scoped run tokens, private Blob persistence, and project-scoped spec listing, preview, and downloads.
+- Replaced the demo Specs tab with generation status, saved specifications, a Markdown preview dialog, and download links.
 - Added room-scoped chat and progress feeds, with sender and timestamp validation for chat messages.
 - Connected the AI Architect composer to Trigger.dev Realtime and the Liveblocks canvas. The worker and sidebar share one completion message per run.
 - Configured shadcn/ui with the Radix Nova preset and installed `lucide-react`.
@@ -64,7 +66,7 @@ Update this file after every meaningful implementation change.
 
 ## In Progress
 
-- Hosted snapshot verification is pending until a private store token is available.
+- The current private Blob credentials were verified with specs. The hosted manual snapshot flow has yet to be rechecked with those credentials.
 
 ## Next Up
 
@@ -72,7 +74,7 @@ Update this file after every meaningful implementation change.
 
 ## Open Questions
 
-- The local `BLOB_READ_WRITE_TOKEN` belongs to a public store. Hosted canvas saves need a private Vercel Blob store token.
+- No open questions for specs 26–28.
 
 ## Architecture Decisions
 
@@ -114,3 +116,10 @@ Update this file after every meaningful implementation change.
 - Fixed design startup after Prisma schema regeneration by reusing the development singleton only with its matching generated client constructor. Verified replacement of a client without `TaskRun`, then ran the real design route with a simulated Clerk session and live PostgreSQL, Trigger.dev, Gemini, and Liveblocks. Added retry actions for prompts that are already in room chat.
 - Chrome verified that retrying a rejected design request sends another design request and leaves a single copy of the user message in Liveblocks. Lint, TypeScript, and the production build passed.
 - Fixed the false final-reply warning after successful runs. The sidebar accepts replies already in Liveblocks, and the completion endpoint skips Trigger.dev when the reply exists. Verified completion deduplication, lint, and TypeScript.
+- Applied the ProjectSpec and task-kind migration. A live Trigger.dev and Gemini run verified PostgreSQL ownership tracking, private Blob storage, scoped tokens, and project access checks for preview and download. The test used simulated Clerk identities and temporary projects and files.
+- Chrome verified canvas and chat submission, list refresh on completion, Markdown rendering, both download links, and Escape dismissal using simulated room and run responses.
+- Switched the design and specification tasks to Gemini 3.8 Flash. Lint and TypeScript passed, and the development worker reloaded. Live Gemini probes timed out.
+- Confirmed Gemini 3.8 Flash returned `503 UNAVAILABLE` while Flash-Lite answered. Kept 3.8 Flash as the primary model and added a bounded fallback for temporary provider failures in both generation tasks. Verified the live JSON fallback and checked that invalid credentials do not trigger another request. Lint and TypeScript passed.
+- Switched both generation tasks to OpenRouter's free Nemotron 3.5 Super VL endpoint with zero-price limits. Synthetic Trigger.dev runs verified canvas updates, the final chat message, and a private Markdown specification linked in PostgreSQL. Removed the unused Google provider. Lint and the production build passed.
+- Applied the primary text color directly to the AI Architect prompt field. A local Chrome fixture verified the focused field's text color with the production stylesheet. Lint and the production build passed.
+- Refreshed the editor home, canvas controls, project drawer, AI workspace, dialogs, and auth layout with Nunito display type, raised buttons, plum glass surfaces, and reduced-motion support. The home screen links directly to owned and shared projects. Chrome fixtures verified desktop and mobile layout, focus, motion preferences, and the AI prompt color. Lint and the production build passed.

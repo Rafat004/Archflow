@@ -57,7 +57,7 @@ export function ProjectCanvas({ userId, hasSavedCanvas = false }: {
   hasSavedCanvas?: boolean;
 }) {
   return (
-    <section aria-label="Project canvas" className="relative isolate h-full bg-base">
+    <section aria-label="Project canvas" className="studio-backdrop relative isolate h-full">
       <ConnectedCanvas userId={userId} hasSavedCanvas={hasSavedCanvas} />
       <CanvasParticipants userId={userId} />
       <CanvasDesignActivity />
@@ -209,6 +209,7 @@ function CanvasFlow({ userId, hasSavedCanvas }: { userId: string; hasSavedCanvas
     <>
       <div ref={canvasRef} className="size-full" onDragOver={onDragOver} onDrop={onDrop}>
         <ReactFlow
+          className="[--xy-background-color:transparent]"
           nodes={nodes}
           edges={displayedEdges}
           nodeTypes={nodeTypes}
